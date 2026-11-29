@@ -926,9 +926,6 @@ section:not(.scrolly) {
   font-size: 0.8125rem;
 }
 .section-intro + .section-intro { margin-top: var(--s3); }
-/* Run-in explanation paragraphs, each a self-contained note. They need more
-   air than the 12px that separates the two halves of one standfirst. */
-.metric-note + .metric-note { margin-top: var(--s5); }
 
 .subsection { padding-top: var(--s7); }
 @media (min-width: 1000px) {
@@ -1658,6 +1655,41 @@ section:not(.scrolly) {
   color: var(--ink-3);
   text-wrap: pretty;
 }
+
+/* The three notes explain the three figures above them, so they run in three
+   columns on the same tracks: a 1px column gap and the tile's own side
+   padding put each note's text directly under the number it explains. The
+   caveat is not about one figure, so it closes the block across all three. */
+.mnotes { display: grid; gap: var(--s6) 1px; }
+@media (min-width: 860px) {
+  .mnotes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mnote { padding: 0 var(--s5); }
+}
+.mnote-head {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  margin-bottom: var(--s3);
+  font-variant-numeric: tabular-nums;
+}
+.mnote p:not(.mnote-head),
+.mnote-caveat p {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+/* The rule closes the whole block, so it spans every column; the measure is
+   capped on the text inside it rather than on the element carrying the rule. */
+.mnote-caveat {
+  grid-column: 1 / -1;
+  padding-top: var(--s5);
+  border-top: 1px solid var(--hairline);
+}
+@media (min-width: 860px) {
+  .mnote-caveat { padding-left: var(--s5); padding-right: var(--s5); }
+}
+.mnote-caveat p { max-width: 88ch; }
 
 /* ---------------- legends ---------------- */
 

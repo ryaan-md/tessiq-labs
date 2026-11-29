@@ -495,33 +495,47 @@
       </div>
 
       <h3 class="sub-head">How each number is calculated</h3>
-      <p class="section-intro metric-note">
-        <strong>AUROC 0.756.</strong> Pick one real binder and one non-binder at
-        random from the 378 designs. The AUROC is the probability our score ranks
-        the binder higher: 0.756 means it does 75.6% of the time, where 0.5 is a
-        coin flip. The 95% confidence interval (0.689&ndash;0.819, bootstrap)
-        stays above 0.5. For comparison, the published <em>raw</em> ipSAE figure
-        on this kind of data is <strong>0.512 &mdash; chance</strong>
-        (<a href="https://github.com/ninaphatak/binder-bench" target="_blank" rel="noopener">binder-bench</a>).
-      </p>
-      <p class="section-intro metric-note">
-        <strong>2.81&times; more binders.</strong> Our 20-design shortlist held
-        <strong>8 real binders</strong>. Drawing 20 at random from the test pool
-        (14.2% binders) expects 2.84. So 8 &divide; 2.84 = <strong>2.81&times;</strong>
-        more real binders than chance.
-      </p>
-      <p class="section-intro metric-note">
-        <strong>p = 0.002.</strong> The p-value is the probability of drawing 8 or
-        more binders in 20 picks by luck alone, from a pool of 190 designs holding
-        27 binders &mdash; an exact hypergeometric test. p = 0.002 is a 0.2%
-        chance the result is luck.
-      </p>
-      <p class="section-intro metric-note">
-        <strong>The discipline.</strong> Thresholds were fitted on the 188-design
-        train half; every figure here is from the 190-design test half no fitting
-        step saw. EGFR is a different protein from our Hantaan target, so this
-        validates the <em>method</em>, not these specific designs.
-      </p>
+      <div class="mnotes">
+        <div class="mnote">
+          <p class="mnote-head">AUROC 0.756</p>
+          <p>
+            Pick one real binder and one non-binder at random from the 378
+            designs. The AUROC is the probability our score ranks the binder
+            higher: 0.756 means it does 75.6% of the time, where 0.5 is a coin
+            flip. The 95% confidence interval (0.689&ndash;0.819, bootstrap)
+            stays above 0.5. For comparison, the published <em>raw</em> ipSAE
+            figure on this kind of data is <strong>0.512 &mdash; chance</strong>
+            (<a href="https://github.com/ninaphatak/binder-bench" target="_blank" rel="noopener">binder-bench</a>).
+          </p>
+        </div>
+        <div class="mnote">
+          <p class="mnote-head">2.81&times; more binders</p>
+          <p>
+            Our 20-design shortlist held <strong>8 real binders</strong>.
+            Drawing 20 at random from the test pool (14.2% binders) expects
+            2.84. So 8 &divide; 2.84 = <strong>2.81&times;</strong> more real
+            binders than chance.
+          </p>
+        </div>
+        <div class="mnote">
+          <p class="mnote-head">p = 0.002</p>
+          <p>
+            The probability of drawing 8 or more binders in 20 picks by luck
+            alone, from a pool of 190 designs holding 27 binders &mdash; an
+            exact hypergeometric test. p = 0.002 is a 0.2% chance the result
+            is luck.
+          </p>
+        </div>
+        <div class="mnote-caveat">
+          <p>
+            <strong>EGFR is not our target.</strong> Thresholds were fitted on
+            the 188-design train half and every figure above comes from the
+            190-design test half no fitting step saw &mdash; but EGFR is a
+            different protein from Hantaan Gc, so this validates the
+            <em>method</em>, not these specific designs.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
