@@ -482,7 +482,7 @@
       </div>
 
       <h3 class="sub-head">How each number is calculated</h3>
-      <p class="section-intro">
+      <p class="section-intro metric-note">
         <strong>AUROC 0.756.</strong> Pick one real binder and one non-binder at
         random from the 378 designs. The AUROC is the probability our score ranks
         the binder higher: 0.756 means it does 75.6% of the time, where 0.5 is a
@@ -491,19 +491,19 @@
         on this kind of data is <strong>0.512 &mdash; chance</strong>
         (<a href="https://github.com/ninaphatak/binder-bench" target="_blank" rel="noopener">binder-bench</a>).
       </p>
-      <p class="section-intro">
+      <p class="section-intro metric-note">
         <strong>2.81&times; more binders.</strong> Our 20-design shortlist held
         <strong>8 real binders</strong>. Drawing 20 at random from the test pool
         (14.2% binders) expects 2.84. So 8 &divide; 2.84 = <strong>2.81&times;</strong>
         more real binders than chance.
       </p>
-      <p class="section-intro">
+      <p class="section-intro metric-note">
         <strong>p = 0.002.</strong> The p-value is the probability of drawing 8 or
         more binders in 20 picks by luck alone, from a pool of 190 designs holding
         27 binders &mdash; an exact hypergeometric test. p = 0.002 is a 0.2%
         chance the result is luck.
       </p>
-      <p class="section-intro">
+      <p class="section-intro metric-note">
         <strong>The discipline.</strong> Thresholds were fitted on the 188-design
         train half; every figure here is from the 190-design test half no fitting
         step saw. EGFR is a different protein from our Hantaan target, so this
@@ -525,35 +525,43 @@
       </header>
 
       <div class="limit-panel limit-panel-wide">
-        <div class="limit-body">
-          <h3>Tested on one dataset, one target</h3>
-          <p>
-            The validation is a single published EGFR round. It shows the method
-            works there, not everywhere. <strong>Next:</strong> validate on more
-            targets and more lab datasets, so the claim generalises beyond one
-            protein.
-          </p>
-          <h3>The ranking can't order the survivors</h3>
-          <p>
-            Inside the designs that clear the cascade, the score is chance
-            (AUROC 0.482) &mdash; the filters carry the quality, and the gate has
-            already spent the score's signal. <strong>Next:</strong> a genuinely
-            independent second predictor, and a selection signal that adds
-            information beyond the gate.
-          </p>
-          <h3>Two searches, one proposer</h3>
-          <p>
-            Both generators build on the same diffusion backbone, so their
-            agreement is consistency, not independent proof. <strong>Next:</strong>
-            a structurally distinct generator to corroborate the candidates.
-          </p>
-          <h3>Predictions still need a real assay</h3>
-          <p>
-            A ranked shortlist is an order in which to test designs, not a forecast
-            of which will bind. <strong>Next:</strong> express and assay the
-            shortlist &mdash; a test tube, not a patient &mdash; and feed the
-            outcomes back into the filters.
-          </p>
+        <div class="limit-body improve-grid">
+          <div class="improve-item">
+            <h3>Tested on one dataset, one target</h3>
+            <p>
+              The validation is a single published EGFR round. It shows the method
+              works there, not everywhere. <strong>Next:</strong> validate on more
+              targets and more lab datasets, so the claim generalises beyond one
+              protein.
+            </p>
+          </div>
+          <div class="improve-item">
+            <h3>The ranking can't order the survivors</h3>
+            <p>
+              Inside the designs that clear the cascade, the score is chance
+              (AUROC 0.482) &mdash; the filters carry the quality, and the gate has
+              already spent the score's signal. <strong>Next:</strong> a genuinely
+              independent second predictor, and a selection signal that adds
+              information beyond the gate.
+            </p>
+          </div>
+          <div class="improve-item">
+            <h3>Two searches, one proposer</h3>
+            <p>
+              Both generators build on the same diffusion backbone, so their
+              agreement is consistency, not independent proof. <strong>Next:</strong>
+              a structurally distinct generator to corroborate the candidates.
+            </p>
+          </div>
+          <div class="improve-item">
+            <h3>Predictions still need a real assay</h3>
+            <p>
+              A ranked shortlist is an order in which to test designs, not a forecast
+              of which will bind. <strong>Next:</strong> express and assay the
+              shortlist &mdash; a test tube, not a patient &mdash; and feed the
+              outcomes back into the filters.
+            </p>
+          </div>
         </div>
       </div>
     </div>

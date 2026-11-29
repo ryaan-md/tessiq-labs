@@ -396,9 +396,15 @@ main.no-hero { padding-top: var(--header-h); }
 .site-nav {
   margin-left: auto;
   display: flex;
-  gap: var(--s4);
+  gap: clamp(var(--s3), 1.3vw, var(--s4));
   overflow-x: auto;
   scrollbar-width: none;
+}
+/* Seven sections no longer fit beside the full brand lock-up on a laptop, and
+   this nav clips rather than wraps. The brand's second line is the cheapest
+   thing to give up for the room. */
+@media (max-width: 1100px) {
+  .brand-sub { display: none; }
 }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav a {
@@ -920,6 +926,9 @@ section:not(.scrolly) {
   font-size: 0.8125rem;
 }
 .section-intro + .section-intro { margin-top: var(--s3); }
+/* Run-in explanation paragraphs, each a self-contained note. They need more
+   air than the 12px that separates the two halves of one standfirst. */
+.metric-note + .metric-note { margin-top: var(--s5); }
 
 .subsection { padding-top: var(--s7); }
 @media (min-width: 1000px) {
@@ -952,6 +961,11 @@ section:not(.scrolly) {
   padding-bottom: var(--s2);
   border-bottom: 1px solid var(--hairline);
 }
+
+/* The 88px above a .sub-head is the gap from the chart it follows. This one is
+   injected as the first thing in its container, right under the subsection's
+   standfirst, so it has nothing to clear and the gap reads as a hole. */
+#second-opinion > .sub-head:first-child { margin-top: 0; }
 
 .chart-caption {
   font-size: 0.6875rem;
@@ -2282,6 +2296,22 @@ table.results td.sequence {
 @media (min-width: 860px) {
   .limit-panel.limit-panel-wide { grid-template-columns: 1fr; }
 }
+/* Four parallel improvement items. Each heading sits in the same column as
+   its own paragraph, so the two share a left and a right edge -- instead of a
+   2rem heading running the full 1240px above a 60ch paragraph, and headings
+   two to four butting straight into the paragraph above them. */
+.improve-grid { display: grid; gap: var(--s6) var(--s8); }
+@media (min-width: 860px) {
+  .improve-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s7) var(--s8);
+  }
+}
+.improve-item h3 {
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem);
+  margin-bottom: var(--s3);
+}
+.improve-item p { max-width: 52ch; }
 
 /* ---------------- footer ---------------- */
 
