@@ -1,6 +1,6 @@
 # Submission bundle: gc_5ljy
 
-Built from `out/gc_5ljy` on 2026-11-29 11:57 UTC. Every figure below is read from that campaign's own output files; where a figure was not produced by the run, that is stated rather than estimated.
+Built from `out/gc_5ljy` on 2026-11-29 18:19 UTC. Every figure below is read from that campaign's own output files; where a figure was not produced by the run, that is stated rather than estimated.
 
 Target: chain `A` of the configured target structure, 374 residues, hotspots D67, H69, A70, K147, I149, G195, E289.
 
@@ -181,9 +181,12 @@ assumed.
 
 ### Positive control
 
-**Run.** 6 control sequence(s) scored (`positive_control/records.jsonl`), matched against the committed dataset (`pdl1_positive_control.jsonl`).
+**Run.** 6 control sequence(s) scored (`positive_control/records.jsonl`), matched against the committed dataset (`5ljy_a5_positive_control.jsonl`).
 
-- **Cannot determine separation**: a usable `ipsae_min` is missing from the known-binder side, the shuffled-negative side, or both.
+- known binder(s) (n=1): ipsae_min range 0.0047-0.0047
+- shuffled negatives (n=5): ipsae_min range 0.0046-0.6807
+- **NOT separated**: at least one shuffled negative scored as high as, or higher than, a known binder. On this control, this pipeline's scoring does not cleanly tell a real binder from an arbitrary sequence of the same length and composition.
+- against this campaign's own filter threshold (ipsae_min > 0.0795): 0/1 known binder(s) clear it, 3/5 shuffled negative(s) clear it.
 
 ### Ranking measured against published laboratory outcomes
 

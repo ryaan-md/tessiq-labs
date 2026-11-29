@@ -1509,6 +1509,41 @@ def test_novelty_positive_control_not_separated_is_reported_honestly(tmp_path: P
     assert "**NOT separated**" in doc
 
 
+def test_novelty_positive_control_resolves_the_campaigns_own_dataset(
+    tmp_path: Path,
+) -> None:
+    """A campaign's scored controls match its own target's dataset, not the demo's."""
+    fake_repo = _fake_repo(tmp_path)
+    campaign = _build_campaign(fake_repo, name="pc_a5")
+    _write_positive_control_fixture(
+        fake_repo, campaign, positive_ipsae=0.5, negative_ipsae=[0.6]
+    )
+    scored = [{"design_id": "A5_scFv_true", "ipsae_min": 0.0047}] + [
+        {"design_id": f"A5_shuffle_{i}", "ipsae_min": v}
+        for i, v in enumerate([0.0048, 0.14, 0.68, 0.27, 0.0046])
+    ]
+    with (campaign / "positive_control" / "records.jsonl").open("w") as fh:
+        for row in scored:
+            fh.write(json.dumps(row) + "\n")
+    dataset = [{"control_id": "A5_scFv_true", "category": "true_positive"}] + [
+        {"control_id": f"A5_shuffle_{i}", "category": "true_negative"}
+        for i in range(5)
+    ]
+    with (fake_repo / "control" / "5ljy_a5_positive_control.jsonl").open("w") as fh:
+        for row in dataset:
+            fh.write(json.dumps(row) + "\n")
+    out_dir = tmp_path / "bundle"
+
+    bb.build_bundle(campaign, out_dir)
+    doc = (out_dir / "SUBMISSION.md").read_text()
+
+    assert "5ljy_a5_positive_control.jsonl" in doc
+    assert "pdl1_positive_control.jsonl" not in doc
+    assert "**NOT separated**" in doc
+    assert "0.6800" in doc
+    assert "Cannot determine separation" not in doc
+
+
 # --- 3. Novelty: ranking against real laboratory outcomes ------------------
 
 

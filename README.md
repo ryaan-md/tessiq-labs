@@ -82,6 +82,7 @@ Design choices worth knowing:
 ## Quickstart
 
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). Everything below is free and local.
+Coding agents: [`AGENTS.md`](AGENTS.md) is the literal operating sequence and stop rules.
 
 ```bash
 make setup                      # .venv + numpy, biopython, pandas, pyyaml, pytest, modal
@@ -158,6 +159,7 @@ Full argument, with confidence labels and file citations:
 | Path | Contents |
 |---|---|
 | `run.py`, `Makefile` | stage orchestration; every stage reads/writes `out/<campaign>/` |
+| `AGENTS.md` | operating guide for coding agents: literal commands, cost gates, stop rules |
 | `pipeline/` | validation, specs, QC, scoring parse, cascade, diversity, rationale, set-size curve |
 | `modal/` | the three GPU apps (BoltzGen, Mosaic, Boltz-2+ipSAE) + probes |
 | `targets/`, `input/` | demo target, campaign template, and the committed Hantaan campaign |

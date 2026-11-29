@@ -1436,6 +1436,28 @@ def _ipsae_threshold(funnel: dict[str, Any] | None) -> float | None:
     return None
 
 
+def _resolve_control_dataset(
+    repo_root: Path, scored_rows: list[dict[str, Any]]
+) -> Path | None:
+    """Pick the committed control dataset whose ids the scored rows carry.
+
+    A campaign scores its own target's control (e.g. the 5LJY A5 scFv), not
+    necessarily the demo PD-L1 one. Matching by id overlap keeps the section
+    honest about which dataset it read instead of assuming the demo's.
+    """
+    ids = {r.get("design_id") for r in scored_rows}
+    best: Path | None = None
+    best_overlap = 0
+    for cand in sorted((repo_root / "control").glob("*_positive_control.jsonl")):
+        overlap = len(ids & {r.get("control_id") for r in read_jsonl(cand)})
+        if overlap > best_overlap:
+            best, best_overlap = cand, overlap
+    if best is not None:
+        return best
+    legacy = repo_root / CONTROL_DATASET_RELPATH
+    return legacy if legacy.is_file() else None
+
+
 def render_positive_control_section(
     campaign_dir: Path, repo_root: Path | None, funnel: dict[str, Any] | None
 ) -> str:
@@ -1469,17 +1491,16 @@ def render_positive_control_section(
             "root to read the committed control dataset needed to "
             "interpret it."
         )
-    dataset_path = repo_root / CONTROL_DATASET_RELPATH
-    if not dataset_path.is_file():
+    scored_rows = read_jsonl(scored_path)
+    dataset_path = _resolve_control_dataset(repo_root, scored_rows)
+    if dataset_path is None:
         return (
             "**Present but unreadable.** "
             f"`{POSITIVE_CONTROL_RELPATH.as_posix()}` exists under "
-            f"`{campaign_dir}`, but the committed control dataset "
-            f"`{dataset_path}` is missing, so the scored rows cannot be "
-            "matched back to which control they are."
+            f"`{campaign_dir}`, but none of the committed control datasets "
+            "under `control/` carries ids matching these scored rows, so "
+            "they cannot be matched back to which control they are."
         )
-
-    scored_rows = read_jsonl(scored_path)
     dataset_rows = read_jsonl(dataset_path)
     by_id = {r.get("control_id"): r for r in dataset_rows if r.get("control_id")}
     threshold = _ipsae_threshold(funnel)
@@ -1501,7 +1522,7 @@ def render_positive_control_section(
     lines = [
         f"**Run.** {len(scored_rows)} control sequence(s) scored "
         f"(`{POSITIVE_CONTROL_RELPATH.as_posix()}`), matched against the "
-        f"committed dataset (`{CONTROL_DATASET_RELPATH.name}`).",
+        f"committed dataset (`{dataset_path.name}`).",
         "",
     ]
     if failed:
@@ -1532,7 +1553,7 @@ def render_positive_control_section(
         lines.append(
             "- **NOT separated**: at least one shuffled negative scored as "
             "high as, or higher than, a known binder. On this control, this "
-            "pipeline's scoring does not cleanly tell a real PD-L1 binder "
+            "pipeline's scoring does not cleanly tell a real binder "
             "from an arbitrary sequence of the same length and composition."
         )
     if threshold is not None:
