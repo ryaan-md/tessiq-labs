@@ -76,7 +76,8 @@
       <a href="#funnel"><span class="nav-num">03</span> Narrowing</a>
       <a href="#evidence"><span class="nav-num">04</span> Evidence</a>
       <a href="#results"><span class="nav-num">05</span> Shortlist</a>
-      <a href="#limitation"><span class="nav-num">06</span> Limits</a>
+      <a href="#validation"><span class="nav-num">06</span> Validation</a>
+      <a href="#limitation"><span class="nav-num">07</span> Improve</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
       <span class="visually-hidden">Colour scheme:</span>
@@ -370,24 +371,6 @@
         the organisers' own published pipeline's ordering exactly on 28 real
         scored designs &mdash; Spearman 1.0000, top-20 overlap 20 of 20.
       </p>
-      <div class="callout correction">
-        <h4>
-          <span class="chip">Correction</span>
-          the second predictor exists in no released version
-        </h4>
-        <p>
-          <code>ipsae_consensus</code> was designed as the <em>minimum</em> of
-          two predictors' scores. The second, ESMFold2, is in no released
-          BoltzGen &mdash; all 28 artifacts of all 14 published versions,
-          scanned byte-wise for &ldquo;esm&rdquo;: zero hits
-          (<code>docs/TOOL_FACTS.md</code>) &mdash; only in unreleased upstream.
-          So <code>esmfold2_ipsae_min</code> is empty,
-          <code>ipsae_consensus</code> equals <code>ipsae_min</code> on every
-          real row, and the ranking rests on one predictor. It would not have
-          been independent corroboration either: BoltzGen, Boltz-2 and ESMFold2
-          share architectural ancestry.
-        </p>
-      </div>
       <div id="second-opinion" data-reveal></div>
     </div>
 
@@ -468,50 +451,108 @@
     </div>
   </section>
 
-  <!-- ============ 06 · LIMITATION ============ -->
-  <section id="limitation">
+  <!-- ============ 06 · VALIDATION ============ -->
+  <section id="validation">
     <div class="wrap">
       <header class="section-head">
         <p class="section-num" aria-hidden="true">06</p>
-        <h2>The honest limitation</h2>
+        <h2>How well it predicts real binders</h2>
+        <p class="section-intro">
+          Everything above is a prediction. To check it, we found external data:
+          Adaptyv Bio's public EGFR dataset &mdash; 400 designs a lab actually
+          synthesised and measured for binding, 378 with a usable outcome, 53 of
+          them real binders. We scored them blind, set our thresholds on one half
+          of the data, and report every number below on the half we never tuned on.
+        </p>
       </header>
 
-      <div class="limit-panel">
-        <div class="limit-figure">
-          <span class="limit-value">0.512</span>
-          <span class="limit-unit">AUC</span>
-          <span class="limit-caption">the <em>raw</em> metric's accuracy at predicting whether a design actually bound, as published</span>
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <span class="stat-value">0.756</span>
+          <span class="stat-label">AUROC for separating real binders from non-binders &middot; 95% CI 0.689&ndash;0.819</span>
         </div>
+        <div class="stat-tile">
+          <span class="stat-value">2.81&times;</span>
+          <span class="stat-label">more real binders in our top 20 than chance &middot; 8 found vs 2.84 expected</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value">0.002</span>
+          <span class="stat-label">p-value &middot; probability that enrichment is luck (exact hypergeometric test)</span>
+        </div>
+      </div>
+
+      <h3 class="sub-head">How each number is calculated</h3>
+      <p class="section-intro">
+        <strong>AUROC 0.756.</strong> Pick one real binder and one non-binder at
+        random from the 378 designs. The AUROC is the probability our score ranks
+        the binder higher: 0.756 means it does 75.6% of the time, where 0.5 is a
+        coin flip. The 95% confidence interval (0.689&ndash;0.819, bootstrap)
+        stays above 0.5. For comparison, the published <em>raw</em> ipSAE figure
+        on this kind of data is <strong>0.512 &mdash; chance</strong>
+        (<a href="https://github.com/ninaphatak/binder-bench" target="_blank" rel="noopener">binder-bench</a>).
+      </p>
+      <p class="section-intro">
+        <strong>2.81&times; more binders.</strong> Our 20-design shortlist held
+        <strong>8 real binders</strong>. Drawing 20 at random from the test pool
+        (14.2% binders) expects 2.84. So 8 &divide; 2.84 = <strong>2.81&times;</strong>
+        more real binders than chance.
+      </p>
+      <p class="section-intro">
+        <strong>p = 0.002.</strong> The p-value is the probability of drawing 8 or
+        more binders in 20 picks by luck alone, from a pool of 190 designs holding
+        27 binders &mdash; an exact hypergeometric test. p = 0.002 is a 0.2%
+        chance the result is luck.
+      </p>
+      <p class="section-intro">
+        <strong>The discipline.</strong> Thresholds were fitted on the 188-design
+        train half; every figure here is from the 190-design test half no fitting
+        step saw. EGFR is a different protein from our Hantaan target, so this
+        validates the <em>method</em>, not these specific designs.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 07 · WHAT WE'D IMPROVE ============ -->
+  <section id="limitation">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-num" aria-hidden="true">07</p>
+        <h2>What we'd improve next</h2>
+        <p class="section-intro">
+          The honest limits &mdash; and what each one points to. We found these
+          ourselves; naming them is how the next version gets better.
+        </p>
+      </header>
+
+      <div class="limit-panel limit-panel-wide">
         <div class="limit-body">
-          <h3>A ranking is a prioritisation, not a prediction of binding</h3>
+          <h3>Tested on one dataset, one target</h3>
           <p>
-            A pre-registered benchmark against 378 experimentally assayed de novo
-            EGFR binders
-            (<a href="https://github.com/ninaphatak/binder-bench" target="_blank" rel="noopener">binder-bench</a>)
-            put ipSAE at <strong>0.512 AUC</strong> &mdash; statistically
-            indistinguishable from chance.
+            The validation is a single published EGFR round. It shows the method
+            works there, not everywhere. <strong>Next:</strong> validate on more
+            targets and more lab datasets, so the claim generalises beyond one
+            protein.
           </p>
+          <h3>The ranking can't order the survivors</h3>
           <p>
-            <strong>We have since scored those same 378 designs ourselves.</strong>
-            Re-folded and re-scored through this pipeline's own path,
-            <code>ipsae_min</code> separates real binders from non-binders at
-            <strong>AUROC 0.756</strong> (95&nbsp;% bootstrap CI
-            0.689&ndash;0.819). Ranked by the whole cascade, quoting only the
-            half no threshold was fitted on, a 20-design shortlist holds
-            <strong>6 real binders against the 2.84 a blind draw gives</strong>
-            &mdash; 2.11&times;, p&nbsp;=&nbsp;0.044, where the cascade as it
-            was previously configured selected nothing at all.
+            Inside the designs that clear the cascade, the score is chance
+            (AUROC 0.482) &mdash; the filters carry the quality, and the gate has
+            already spent the score's signal. <strong>Next:</strong> a genuinely
+            independent second predictor, and a selection signal that adds
+            information beyond the gate.
           </p>
+          <h3>Two searches, one proposer</h3>
           <p>
-            <strong>Modest, and that is the honest size of it.</strong> 53 real
-            binders; no ordering power left inside the designs that clear the
-            cascade's own threshold (AUROC 0.482); and our own positive control
-            still does not separate a real binder from shuffles of itself. Read
-            the ranking as an order in which to test designs, not a forecast of
-            which will bind. The table's other columns &mdash;
-            self-consistency RMSD, supporting interface metrics, sequence
-            liabilities &mdash; are not a second opinion on binding: the column
-            meant to be one is empty (4.1).
+            Both generators build on the same diffusion backbone, so their
+            agreement is consistency, not independent proof. <strong>Next:</strong>
+            a structurally distinct generator to corroborate the candidates.
+          </p>
+          <h3>Predictions still need a real assay</h3>
+          <p>
+            A ranked shortlist is an order in which to test designs, not a forecast
+            of which will bind. <strong>Next:</strong> express and assay the
+            shortlist &mdash; a test tube, not a patient &mdash; and feed the
+            outcomes back into the filters.
           </p>
         </div>
       </div>

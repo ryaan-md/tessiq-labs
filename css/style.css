@@ -2277,6 +2277,11 @@ table.results td.sequence {
 @media (min-width: 860px) {
   .limit-panel { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s8); }
 }
+/* A limitation panel with no figure column spans the full width. */
+.limit-panel.limit-panel-wide { grid-template-columns: 1fr; }
+@media (min-width: 860px) {
+  .limit-panel.limit-panel-wide { grid-template-columns: 1fr; }
+}
 
 /* ---------------- footer ---------------- */
 

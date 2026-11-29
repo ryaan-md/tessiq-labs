@@ -201,7 +201,10 @@ const SecondOpinion = (() => {
     const gate = D.ipsaeGate(funnel);
     const pairs = rows.map(pair);
 
-    containerEl.appendChild(tiles(pairs));
+    containerEl.appendChild(UI.el("h4", {
+      class: "sub-head",
+      text: "Each design's interface score (ipSAE_min), in rank order",
+    }));
 
     const scored = pairs
       .filter((p) => p.ranked != null)
