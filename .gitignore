@@ -1,4 +1,42 @@
-# Source material kept locally, not in the repo: the raw ChimeraX capture is
-# 58 MB and the deck ships the trimmed loop in media/ instead.
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+weights/
+
+# Re-fetchable scratch. Source: https://www.ebi.ac.uk/pdbe/entry-files/download/
+targets/raw/
+
+# Bulk GPU artifacts and run stores are regenerable; never commit them.
+out/*/predictions/
+out/*/structures/
+out/*/boltzgen/
+out/*/refine/
+out/*/specs/
+out/*/positive_control/predictions/
+out/*/.pending_calls/
+out/*/*.bak*
+out/*/candidates.full*.jsonl
+out/*/RUN_STATE.md
+*.npz
+
+# Structure/array files are outputs by default...
+*.cif
+*.pdb
+
+# ...except committed inputs and evidence. Negations must name each directory
+# explicitly: a pattern like `!targets/*.pdb` matches only direct children.
+!targets/structures/*.pdb
+!targets/structures/*.cif
+!targets/scaffolds/**/*.cif
+!targets/scaffolds/**/*.pdb
+!tests/fixtures/*.pdb
+!tests/fixtures/*.cif
+!input/*.pdb
+!data/*.pdb
+!out/*/submission_bundle/complexes/*.cif
+
+# Raw captures kept locally, never committed (the README uses cropped stills).
 WhatsApp Video*.mp4
 Screenshot *.png

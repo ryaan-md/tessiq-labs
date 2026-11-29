@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "config": "pdl1_demo",
+  "chain": "A",
+  "n_residues": 115,
+  "author_range": [
+    18,
+    132
+  ],
+  "sequence": "AFTVTVPKDLYVVEYGSNMTIECKFPVEKQLDLAALIVYWEMEDKNIIQFVHGEEDLKVQHSSYRQRARLLKDQLSLGNAALQITDVKLQDAGVYRCMISYGGADYKRITVKVNA",
+  "hotspots": [
+    {
+      "given": 56,
+      "author": 56,
+      "aa": "Y",
+      "label": "Y56",
+      "boltzgen_index": 39,
+      "mosaic_index": 38,
+      "rsa": 0.226,
+      "buried": false
+    },
+    {
+      "given": 113,
+      "author": 113,
+      "aa": "R",
+      "label": "R113",
+      "boltzgen_index": 96,
+      "mosaic_index": 95,
+      "rsa": 0.256,
+      "buried": false
+    },
+    {
+      "given": 122,
+      "author": 122,
+      "aa": "D",
+      "label": "D122",
+      "boltzgen_index": 105,
+      "mosaic_index": 104,
+      "rsa": 0.158,
+      "buried": false
+    },
+    {
+      "given": 123,
+      "author": 123,
+      "aa": "Y",
+      "label": "Y123",
+      "boltzgen_index": 106,
+      "mosaic_index": 105,
+      "rsa": 0.397,
+      "buried": false
+    },
+    {
+      "given": 124,
+      "author": 124,
+      "aa": "K",
+      "label": "K124",
+      "boltzgen_index": 107,
+      "mosaic_index": 106,
+      "rsa": 0.266,
+      "buried": false
+    }
+  ],
+  "boltzgen_binding": "39,96,105..107",
+  "mosaic_epitope_idx": [
+    38,
+    95,
+    104,
+    105,
+    106
+  ],
+  "max_pairwise_ca_A": 10.85,
+  "structure_used": "targets/structures/pdl1.pdb",
+  "crop": null,
+  "sasa_available": true,
+  "errors": [],
+  "warnings": [
+    "hotspot Y56 is only marginally exposed (relative SASA 0.23).",
+    "hotspot D122 is only marginally exposed (relative SASA 0.16)."
+  ]
+}

@@ -1,0 +1,147 @@
+# ---------------------------------------------------------------------------
+# Campaign: Hantaan virus Gc (PDB 5LJY, chain A) -- conserved surface patch.
+#
+# Prepared from input/5LJY.cif (the full Gc + scFv A5 co-crystal). The target
+# structure below is the isolated Gc chain (input/5ljy_A.cif); the antibody
+# chains H/L were stripped because a partner left in the file makes its own
+# footprint read as buried. NOTE: scFv A5 binds a DIFFERENT epitope
+# (residues ~78-102, 135-141, 232-235), so it is not evidence for this site.
+#
+# THE SITE. The supplied patch (input/patch_orange_GLU718_5LJY.csv) is a
+# surface region defined on Andes virus Gc and mapped onto Hantaan 5LJY by
+# cross-species sequence alignment; it is named for Andes E718 = Hantaan D67.
+# All 13 mapped residue identities were verified against the structure.
+#
+# WHY 7 HOTSPOTS, NOT 13. The 13 supplied residues span 39.4 A CA-CA in 5LJY
+# (and 40.5 A in the post-fusion protomer 5LK3; they do not come together in
+# the post-fusion trimer either). No single small binder can contact residues
+# that far apart. The 7 residues below are the spatially coherent core
+# (max pairwise 14.8 A, G195-E289), inside the ~15 A single-interface limit
+# and close to the recommended 3-6 hotspots. The six excluded residues are
+# documented here so the choice is auditable:
+#   152      -- edge anchor; 18.0 A from A70, pushes the core past 15 A.
+#   173, 174 -- 20-39 A from the core; sit at the post-fusion trimer interface
+#               (buried in the functional form).
+#   216      -- 24-34 A from the core.
+#   232      -- the CSV's tentative/low-confidence mapping; 11-39 A from the
+#               core, and actually part of the scFv A5 epitope, not this patch.
+#   288      -- redundant with E289 (3.8 A away); dropped to keep the core tight.
+# To target the wider 9-residue core instead, add 152 and 288 to hotspots
+# (max pairwise 18.0 A) and re-run `make validate`.
+#
+# NUMBERING. author -- the numbers printed in 5LJY and in the CSV's
+# 5LJY_number column. Chain A is observed 15-414 with gaps at 87-89, 108-128,
+# 205-206; none of the hotspots fall in a gap. `make validate` prints the
+# resolved residue identity for each -- check it.
+# ---------------------------------------------------------------------------
+
+name: gc_5ljy
+description: >
+  Binders against the conserved Gc surface patch of Hantaan virus (class II
+  fusion protein; PDB 5LJY, pre-fusion monomer, chain A). The target site is
+  the surface region mapped from Andes virus Gc (the "orange patch" centered
+  on Andes E718 = Hantaan D67) by cross-species alignment. Of the 13 supplied
+  residues, the 7 spatially coherent core (<=14.8 A CA-CA, within the
+  single-interface limit) is targeted; the six scattered or redundant outliers
+  (152, 173/174 at the post-fusion trimer interface, 216, the tentative 232,
+  and 288) are excluded because no single binder can span the full 39 A. Three
+  binder formats (miniprotein, peptide, nanobody) are generated for set
+  diversity.
+
+seed: 0
+
+target:
+  # PDB format, not the BioPython-extracted mmCIF: BoltzGen's mmCIF parser
+  # requires the _entity_poly_seq table, which MMCIFIO's single-chain output
+  # omits (it failed with "_entity_poly_seq.entity_id not found in block").
+  # Chain A only, standard residues, author numbering preserved.
+  structure: input/5ljy_A.pdb
+  chain: A
+  numbering: author
+
+# Spatially coherent core of the supplied patch (author numbering).
+# D67 H69 A70 K147 I149 G195 E289 -- max pairwise CA-CA 14.8 A.
+hotspots:
+  - 67
+  - 69
+  - 70
+  - 147
+  - 149
+  - 195
+  - 289
+
+avoid: []
+
+# Generation budget -- the repo's committed, measurement-derived plan.
+# 660 candidates = ceil(20 shortlist x 1.5 headroom / 0.046 survival), rounded
+# up so every share is an integer. 594 BoltzGen (wide) + 66 Mosaic (deep).
+# ~$67 at the pilot's measured $0.102/candidate. Edit survival_rate only if the
+# cascade is retuned; everything below re-derives from it.
+budget:
+  survival_rate: 0.046
+  shortlist: 20
+  headroom: 1.5
+  paths:
+    boltzgen: 9
+    mosaic: 1
+
+# Formats: each one's weight is its share of the wide path's 594 candidates
+# (5:2:2 -> 330 miniprotein / 132 peptide / 132 nanobody).
+binders:
+  - format: miniprotein
+    length_min: 55
+    length_max: 85
+    weight: 5
+  - format: peptide
+    length_min: 14
+    length_max: 28
+    weight: 2
+  - format: nanobody
+    length_min: 115
+    length_max: 130
+    weight: 2
+
+# Filter cascade. ipSAE/iptm gates unchanged (calibrated on EGFR ground truth).
+# Developability gates RELAXED 2026-11-29 (user-authorized) to submit a diverse
+# 20-design set: Overath 2025 (3,766 binders) found rigid RMSD_binder and
+# hydrophobicity filters overly restrictive (zero binders recovered on 2 targets),
+# and ipSAE is a noisy ranker best paired with a diverse top-k set. scrmsd uses
+# the corrected binder self-consistency metric (bb_rmsd_design). Strict-cascade
+# backup: input/gc_5ljy.yaml.bak_strict_cascade.
+filters:
+  ipsae_min: 0.0795
+  iptm: 0.50
+  plddt_binder: 0.80
+  pae_interaction: 10.0
+  scrmsd: 4.0
+  require_even_cysteines: false
+  forbid_cysteine: false
+  max_cysteines: null
+  max_hydrophobic_run: 8
+  instability_index: null
+  gravy: 0.5
+
+diversity:
+  cluster_identity: 0.60
+  max_per_cluster: 2
+  min_formats: 2
+  structural_identity: 0.50
+  max_per_fold_cluster: 2
+
+# Scoring matches the organisers' published pipeline (pae/dist cutoff 15, and a
+# target MSA). The MSA was fetched from ColabFold MMseqs2 (292 sequences; query
+# verified to match the 374-aa target). Without it, scores run ~0.29 below the
+# organisers'.
+scoring:
+  pae_cutoff: 15
+  dist_cutoff: 15
+  target_msa: input/msa/gc_5ljy.a3m
+
+n_final: 50
+
+# Minimum score a design must carry to occupy a submission slot. Chosen on the
+# benchmark's training half by a rule fixed in code before the held-out half was
+# read; 0.15 was the lowest of the tied-best values, and ties go to the lowest.
+# It does not improve the ranking: it stops the diversity cap promoting a weak
+# cluster representative into a slot. See egfr_groundtruth/SELECTION_POWER.md.
+submission_score_floor: 0.15

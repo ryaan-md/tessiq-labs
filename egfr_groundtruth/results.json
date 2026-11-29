@@ -1,0 +1,321 @@
+{
+  "n_total_designs": 400,
+  "n_excluded_untested": 22,
+  "n_excluded_score_error": 0,
+  "n_labeled": 378,
+  "n_pos": 53,
+  "headline": {
+    "name": "headline_ipsae_min",
+    "n_total": 378,
+    "n_pos": 53,
+    "auroc": 0.7555297532656023,
+    "auroc_ci": [
+      0.688788824383164,
+      0.8185805515239477
+    ],
+    "enrichment": {
+      "10": {
+        "k": 10,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 2,
+        "expected_hits": 1.402116402116402,
+        "enrichment_ratio": 1.4264150943396228,
+        "p_value_at_least": 0.4205558697885991
+      },
+      "20": {
+        "k": 20,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 5,
+        "expected_hits": 2.804232804232804,
+        "enrichment_ratio": 1.7830188679245282,
+        "p_value_at_least": 0.13243326107873435
+      },
+      "50": {
+        "k": 50,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 14,
+        "expected_hits": 7.01058201058201,
+        "enrichment_ratio": 1.9969811320754718,
+        "p_value_at_least": 0.0040312564920587345
+      },
+      "100": {
+        "k": 100,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 31,
+        "expected_hits": 14.02116402116402,
+        "enrichment_ratio": 2.210943396226415,
+        "p_value_at_least": 8.74965415465018e-08
+      },
+      "200": {
+        "k": 200,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 45,
+        "expected_hits": 28.04232804232804,
+        "enrichment_ratio": 1.6047169811320756,
+        "p_value_at_least": 1.681217369162097e-07
+      }
+    },
+    "note": ""
+  },
+  "consensus": {
+    "name": "two_predictor_consensus",
+    "n_total": 378,
+    "n_pos": 53,
+    "auroc": 0.7555297532656023,
+    "auroc_ci": [
+      0.688788824383164,
+      0.8185805515239477
+    ],
+    "enrichment": {
+      "10": {
+        "k": 10,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 2,
+        "expected_hits": 1.402116402116402,
+        "enrichment_ratio": 1.4264150943396228,
+        "p_value_at_least": 0.4205558697885991
+      },
+      "20": {
+        "k": 20,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 5,
+        "expected_hits": 2.804232804232804,
+        "enrichment_ratio": 1.7830188679245282,
+        "p_value_at_least": 0.13243326107873435
+      },
+      "50": {
+        "k": 50,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 14,
+        "expected_hits": 7.01058201058201,
+        "enrichment_ratio": 1.9969811320754718,
+        "p_value_at_least": 0.0040312564920587345
+      },
+      "100": {
+        "k": 100,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 31,
+        "expected_hits": 14.02116402116402,
+        "enrichment_ratio": 2.210943396226415,
+        "p_value_at_least": 8.74965415465018e-08
+      },
+      "200": {
+        "k": 200,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 45,
+        "expected_hits": 28.04232804232804,
+        "enrichment_ratio": 1.6047169811320756,
+        "p_value_at_least": 1.681217369162097e-07
+      }
+    },
+    "note": "IDENTICAL to headline_ipsae_min in this benchmark: esmfold2_ipsae_min is unavailable for every record (the installed boltzgen has no ESMFold2 step), so ipsae_consensus = min(ipsae_min, None-treated-as-absent) = ipsae_min. This is not two predictors agreeing; it is one predictor measured twice. See the module docstring."
+  },
+  "sequence_qc_lift": {
+    "n_total": 378,
+    "n_pos": 53,
+    "n_pass": 243,
+    "n_pass_pos": 42,
+    "bind_rate_overall": 0.1402116402116402,
+    "bind_rate_pass": 0.1728395061728395,
+    "bind_rate_fail": 0.08148148148148149,
+    "enrichment": {
+      "k": 243,
+      "n_total": 378,
+      "n_pos": 53,
+      "observed_hits": 42,
+      "expected_hits": 34.07142857142857,
+      "enrichment_ratio": 1.2327044025157234,
+      "p_value_at_least": 0.009118002133553682
+    }
+  },
+  "cysteine_lift": {
+    "n_pos": 53,
+    "n_pos_with_cysteine": 40
+  },
+  "full_cascade": [
+    {
+      "n_final": 20,
+      "n_selected": 20,
+      "n_selected_pos": 11,
+      "enrichment": {
+        "k": 20,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 11,
+        "expected_hits": 2.804232804232804,
+        "enrichment_ratio": 3.922641509433962,
+        "p_value_at_least": 9.630196587633433e-06
+      }
+    },
+    {
+      "n_final": 50,
+      "n_selected": 33,
+      "n_selected_pos": 17,
+      "enrichment": {
+        "k": 33,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 17,
+        "expected_hits": 4.626984126984127,
+        "enrichment_ratio": 3.67409948542024,
+        "p_value_at_least": 5.87061742142076e-08
+      }
+    },
+    {
+      "n_final": 100,
+      "n_selected": 33,
+      "n_selected_pos": 17,
+      "enrichment": {
+        "k": 33,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 17,
+        "expected_hits": 4.626984126984127,
+        "enrichment_ratio": 3.67409948542024,
+        "p_value_at_least": 5.87061742142076e-08
+      }
+    }
+  ],
+  "full_cascade_previous_defaults": [
+    {
+      "n_final": 20,
+      "n_selected": 0,
+      "n_selected_pos": 0,
+      "enrichment": null
+    },
+    {
+      "n_final": 50,
+      "n_selected": 0,
+      "n_selected_pos": 0,
+      "enrichment": null
+    },
+    {
+      "n_final": 100,
+      "n_selected": 0,
+      "n_selected_pos": 0,
+      "enrichment": null
+    }
+  ],
+  "filters_used": {
+    "ipsae_min": 0.0795,
+    "iptm": 0.5,
+    "plddt_binder": 0.8,
+    "pae_interaction": 10.0,
+    "scrmsd": 2.0,
+    "require_even_cysteines": true,
+    "forbid_cysteine": false,
+    "max_cysteines": null,
+    "max_hydrophobic_run": 5,
+    "instability_index": null,
+    "gravy": 0.4
+  },
+  "filters_previous": {
+    "ipsae_min": 0.61,
+    "iptm": 0.5,
+    "plddt_binder": 0.8,
+    "pae_interaction": 10.0,
+    "scrmsd": 2.0,
+    "require_even_cysteines": true,
+    "forbid_cysteine": true,
+    "max_cysteines": null,
+    "max_hydrophobic_run": 5,
+    "instability_index": 40.0,
+    "gravy": 0.4
+  },
+  "full_cascade_cysteine_relaxed": [
+    {
+      "n_final": 20,
+      "n_selected": 0,
+      "n_selected_pos": 0,
+      "enrichment": null
+    },
+    {
+      "n_final": 50,
+      "n_selected": 0,
+      "n_selected_pos": 0,
+      "enrichment": null
+    },
+    {
+      "n_final": 100,
+      "n_selected": 0,
+      "n_selected_pos": 0,
+      "enrichment": null
+    }
+  ],
+  "full_cascade_diagnostic_cysteine_and_interface_relaxed": [
+    {
+      "n_final": 20,
+      "n_selected": 4,
+      "n_selected_pos": 0,
+      "enrichment": {
+        "k": 4,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 0,
+        "expected_hits": 0.5608465608465608,
+        "enrichment_ratio": 0.0,
+        "p_value_at_least": 1.0
+      }
+    },
+    {
+      "n_final": 50,
+      "n_selected": 4,
+      "n_selected_pos": 0,
+      "enrichment": {
+        "k": 4,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 0,
+        "expected_hits": 0.5608465608465608,
+        "enrichment_ratio": 0.0,
+        "p_value_at_least": 1.0
+      }
+    },
+    {
+      "n_final": 100,
+      "n_selected": 4,
+      "n_selected_pos": 0,
+      "enrichment": {
+        "k": 4,
+        "n_total": 378,
+        "n_pos": 53,
+        "observed_hits": 0,
+        "expected_hits": 0.5608465608465608,
+        "enrichment_ratio": 0.0,
+        "p_value_at_least": 1.0
+      }
+    }
+  ],
+  "tuning": {
+    "attempted": true,
+    "reason": "AUROC 95% CI lower bound 0.689 clears 0.5; tuned on 188 train / 190 held-out designs, by Youden's J",
+    "tuned_threshold": 0.0794655,
+    "default_threshold": 0.0795,
+    "tuned_on_holdout": {
+      "threshold": 0.0794655,
+      "n": 190,
+      "n_pass": 64,
+      "n_pass_pos": 17,
+      "precision": 0.265625,
+      "recall": 0.6296296296296297
+    },
+    "default_on_holdout": {
+      "threshold": 0.0795,
+      "n": 190,
+      "n_pass": 64,
+      "n_pass_pos": 17,
+      "precision": 0.265625,
+      "recall": 0.6296296296296297
+    }
+  }
+}

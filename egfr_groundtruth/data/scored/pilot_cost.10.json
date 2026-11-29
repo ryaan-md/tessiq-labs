@@ -1,0 +1,7 @@
+{
+  "n_requested": 10,
+  "n_scored": 10,
+  "n_errors": 0,
+  "wall_time_s": 392.1043784999929,
+  "note": "wall_time_s is local_entrypoint wall-clock across all score_batch.map() chunks, which run concurrently on separate H100 containers; it is NOT total billed GPU-seconds. See REPORT.md for the billed-cost estimate."
+}

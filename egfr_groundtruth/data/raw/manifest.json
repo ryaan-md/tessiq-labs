@@ -1,0 +1,39 @@
+{
+  "repo": "adaptyvbio/egfr_competition_2",
+  "repo_url": "https://github.com/adaptyvbio/egfr_competition_2",
+  "commit": "7076113f1a68873ff9ebdbef5a7369b90f4d920f",
+  "license": "data: ODbL (https://opendatacommons.org/licenses/odbl/); code: Apache-2.0",
+  "fetched_at_utc": "2026-11-28T22:37:47Z",
+  "files": {
+    "results/result_summary.csv": {
+      "url": "https://raw.githubusercontent.com/adaptyvbio/egfr_competition_2/7076113f1a68873ff9ebdbef5a7369b90f4d920f/results/result_summary.csv",
+      "local_path": "egfr_groundtruth/data/raw/result_summary.csv",
+      "sha256": "b98dd231fa663e10e2768ad0cb7c8b33ba993bc809bd6168390ac87120ce3b7b",
+      "n_bytes": 239254
+    },
+    "results/replicate_summary.csv": {
+      "url": "https://raw.githubusercontent.com/adaptyvbio/egfr_competition_2/7076113f1a68873ff9ebdbef5a7369b90f4d920f/results/replicate_summary.csv",
+      "local_path": "egfr_groundtruth/data/raw/replicate_summary.csv",
+      "sha256": "a9209c25f8b891c2ead4cd4fe2573da8e6a5397c8c6b45b3a7e179a8211bf6a8",
+      "n_bytes": 58634
+    },
+    "results/destress_binder_with_egfr.csv": {
+      "url": "https://raw.githubusercontent.com/adaptyvbio/egfr_competition_2/7076113f1a68873ff9ebdbef5a7369b90f4d920f/results/destress_binder_with_egfr.csv",
+      "local_path": "egfr_groundtruth/data/raw/destress_binder_with_egfr.csv",
+      "sha256": "76ce47cbf4d575ffbabb6d01d3de0738ae81028da1cbdc8159c22917cd57d10d",
+      "n_bytes": 1083737
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/adaptyvbio/egfr_competition_2/7076113f1a68873ff9ebdbef5a7369b90f4d920f/README.md",
+      "local_path": "egfr_groundtruth/data/raw/README.md",
+      "sha256": "a7704dedd658522e20d5f1ef79b4ff2a5eae627c8b5257e446d853875a8255a7",
+      "n_bytes": 9782
+    },
+    "LICENSE.md": {
+      "url": "https://raw.githubusercontent.com/adaptyvbio/egfr_competition_2/7076113f1a68873ff9ebdbef5a7369b90f4d920f/LICENSE.md",
+      "local_path": "egfr_groundtruth/data/raw/LICENSE.md",
+      "sha256": "c8bb0e9577688add2fad114e84f8ef134212e83813d075394172ad1f58bd4210",
+      "n_bytes": 36334
+    }
+  }
+}

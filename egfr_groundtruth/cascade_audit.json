@@ -1,0 +1,1490 @@
+{
+  "population": {
+    "n_labeled": 378,
+    "n_binders": 53,
+    "n_train": 188,
+    "n_train_pos": 26,
+    "n_holdout": 190,
+    "n_holdout_pos": 27
+  },
+  "audit_binding": [
+    {
+      "stage": "spec_compliance",
+      "rule": "length <= 250 and 20 standard residues",
+      "purpose": "hard deliverable contract: one chain, <=250 aa, standard alphabet",
+      "claims": "integrity",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 0,
+      "removed_neg": 0,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "ratio": 0.0,
+      "p_enriched_in_pos": null,
+      "verdict": "INTEGRITY GUARD (not a predictor; drops 0 here)",
+      "note": ""
+    },
+    {
+      "stage": "dedupe",
+      "rule": "exact duplicate sequences removed",
+      "purpose": "both generators can rediscover the same sequence; submitting it twice wastes a slot",
+      "claims": "integrity",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 0,
+      "removed_neg": 0,
+      "rate_pos": 0.0,
+      "rate_neg": 0.0,
+      "ratio": 0.0,
+      "p_enriched_in_pos": null,
+      "verdict": "INTEGRITY GUARD (not a predictor; drops 0 here)",
+      "note": "integrity guard, not a predictor: it drops nothing here because this dataset has no exact duplicates"
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "forbid_cysteine (reject any cysteine)",
+      "purpose": "a free thiol can form unintended disulfides: aggregation, manufacturing trouble",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 40,
+      "removed_neg": 176,
+      "rate_pos": 0.7547169811320755,
+      "rate_neg": 0.5415384615384615,
+      "ratio": 1.3936535162950259,
+      "p_enriched_in_pos": 0.0024089927580552522,
+      "verdict": "HARMFUL",
+      "note": "the single largest harmful filter in the cascade, and the reason the original task was opened. Note it is the only rule here with a ratio above 1 that also looks defensible on expression (section 2) -- the trade is priced in section 6."
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "gravy < 0.4",
+      "purpose": "overall hydropathy: a very hydrophobic chain expresses and purifies badly",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 0,
+      "removed_neg": 11,
+      "rate_pos": 0.0,
+      "rate_neg": 0.033846153846153845,
+      "ratio": 0.0,
+      "p_enriched_in_pos": 1.0,
+      "verdict": "NEAR-INERT (touches <5% of both classes; must not be claimed as a working filter)",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "instability_index < 40",
+      "purpose": "ProtParam instability index: predicts poor expression stability",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 37,
+      "removed_neg": 148,
+      "rate_pos": 0.6981132075471698,
+      "rate_neg": 0.4553846153846154,
+      "ratio": 1.5330188679245282,
+      "p_enriched_in_pos": 0.0007984148302936692,
+      "verdict": "HARMFUL",
+      "note": "the second harmful filter, and the one with no defence left: section 2 shows it does not predict expression either, which is the only outcome it claims."
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "max_cysteines = 4 (hypothetical cap)",
+      "purpose": "cap total disulfide burden rather than ban cysteine outright",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 31,
+      "removed_neg": 82,
+      "rate_pos": 0.5849056603773585,
+      "rate_neg": 0.2523076923076923,
+      "ratio": 2.318223653934653,
+      "p_enriched_in_pos": 2.6588781080200445e-06,
+      "verdict": "HARMFUL",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "max_cysteines = 6 (hypothetical cap)",
+      "purpose": "cap total disulfide burden rather than ban cysteine outright",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 1,
+      "removed_neg": 9,
+      "rate_pos": 0.018867924528301886,
+      "rate_neg": 0.027692307692307693,
+      "ratio": 0.6813417190775681,
+      "p_enriched_in_pos": 0.7835646038453871,
+      "verdict": "NEAR-INERT (touches <5% of both classes; must not be claimed as a working filter)",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "max_hydrophobic_run <= 5",
+      "purpose": "long hydrophobic stretches drive aggregation",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 11,
+      "removed_neg": 81,
+      "rate_pos": 0.20754716981132076,
+      "rate_neg": 0.24923076923076923,
+      "ratio": 0.8327509899836945,
+      "p_enriched_in_pos": 0.7942291525310174,
+      "verdict": "HELPFUL",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "require_even_cysteines (reject an unpaired thiol)",
+      "purpose": "an even count permits properly paired disulfides, excludes a lone unpaired thiol",
+      "claims": "expression",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 0,
+      "removed_neg": 47,
+      "rate_pos": 0.0,
+      "rate_neg": 0.14461538461538462,
+      "ratio": 0.0,
+      "p_enriched_in_pos": 1.0,
+      "verdict": "HELPFUL (removes only non-binders)",
+      "note": ""
+    },
+    {
+      "stage": "self_consistency",
+      "rule": "scrmsd < 2.0 A",
+      "purpose": "the refold must reproduce the design backbone",
+      "claims": "binding",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 0,
+      "removed_neg": 0,
+      "rate_pos": null,
+      "rate_neg": null,
+      "ratio": null,
+      "p_enriched_in_pos": null,
+      "verdict": "NOT MEASURABLE (field absent for every record)",
+      "note": "cannot be audited here -- `score_candidates.py` recorded no `scrmsd` for this benchmark, so this dataset says nothing about it either way. Left at its published value for exactly that reason: an unmeasured gate is not the same as a gate shown to be useless, and this audit will not pretend otherwise."
+    },
+    {
+      "stage": "interface_confidence",
+      "rule": "iptm > 0.50",
+      "purpose": "interface predicted-TM: is there a confident interface at all",
+      "claims": "binding",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 9,
+      "removed_neg": 148,
+      "rate_pos": 0.16981132075471697,
+      "rate_neg": 0.4553846153846154,
+      "ratio": 0.3728964813870474,
+      "p_enriched_in_pos": 0.9999901633721038,
+      "verdict": "HELPFUL",
+      "note": ""
+    },
+    {
+      "stage": "interface_confidence",
+      "rule": "pae_interaction < 10.0 A",
+      "purpose": "cross-chain predicted aligned error: is the interface geometry pinned down",
+      "claims": "binding",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 0,
+      "removed_neg": 0,
+      "rate_pos": null,
+      "rate_neg": null,
+      "ratio": null,
+      "p_enriched_in_pos": null,
+      "verdict": "NOT MEASURABLE (field absent for every record)",
+      "note": ""
+    },
+    {
+      "stage": "ipsae_threshold",
+      "rule": "ipsae_min > 0.61",
+      "purpose": "headline interface score, Overath 2025 / Adaptyv protein-qc cutoff",
+      "claims": "binding",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 48,
+      "removed_neg": 313,
+      "rate_pos": 0.9056603773584906,
+      "rate_neg": 0.963076923076923,
+      "ratio": 0.940382180963289,
+      "p_enriched_in_pos": 0.9792504232351384,
+      "verdict": "NEUTRAL (no discrimination)",
+      "note": "reads NEUTRAL, and that is about the **cutoff**, not the score. `ipsae_min` separates binders from non-binders at AUROC 0.756 over the whole population. The 0.61 cutoff sits so far up the distribution that it removes 90.6% of binders and 96.3% of non-binders -- nearly everything, which is why the two rates are almost equal. This is a mis-calibrated threshold on a working score, and it is the one threshold section 3 refits."
+    }
+  ],
+  "audit_binding_interface_af2": [
+    {
+      "stage": "interface_confidence",
+      "rule": "iptm > 0.50",
+      "purpose": "interface predicted-TM: is there a confident interface at all",
+      "claims": "binding",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 6,
+      "removed_neg": 98,
+      "rate_pos": 0.11320754716981132,
+      "rate_neg": 0.30153846153846153,
+      "ratio": 0.37543319214478243,
+      "p_enriched_in_pos": 0.9994073525616363,
+      "verdict": "HELPFUL",
+      "note": ""
+    },
+    {
+      "stage": "interface_confidence",
+      "rule": "pae_interaction < 10.0 A",
+      "purpose": "cross-chain predicted aligned error: is the interface geometry pinned down",
+      "claims": "binding",
+      "outcome": "binding",
+      "n_total": 378,
+      "n_pos": 53,
+      "n_neg": 325,
+      "removed_pos": 29,
+      "removed_neg": 244,
+      "rate_pos": 0.5471698113207547,
+      "rate_neg": 0.7507692307692307,
+      "ratio": 0.7288122486854315,
+      "p_enriched_in_pos": 0.9990915765961844,
+      "verdict": "HELPFUL",
+      "note": ""
+    }
+  ],
+  "audit_expression": [
+    {
+      "stage": "sequence_qc",
+      "rule": "forbid_cysteine (reject any cysteine)",
+      "purpose": "a free thiol can form unintended disulfides: aggregation, manufacturing trouble",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 216,
+      "removed_neg": 21,
+      "rate_pos": 0.5714285714285714,
+      "rate_neg": 0.9545454545454546,
+      "ratio": 0.5986394557823128,
+      "p_enriched_in_pos": 0.9999934256409717,
+      "verdict": "HELPFUL",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "require_even_cysteines (reject an unpaired thiol)",
+      "purpose": "an even count permits properly paired disulfides, excludes a lone unpaired thiol",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 47,
+      "removed_neg": 3,
+      "rate_pos": 0.12433862433862433,
+      "rate_neg": 0.13636363636363635,
+      "ratio": 0.9118165784832452,
+      "p_enriched_in_pos": 0.7098012038391561,
+      "verdict": "NEUTRAL (no discrimination)",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "max_cysteines = 6 (hypothetical cap)",
+      "purpose": "cap total disulfide burden rather than ban cysteine outright",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 10,
+      "removed_neg": 1,
+      "rate_pos": 0.026455026455026454,
+      "rate_neg": 0.045454545454545456,
+      "ratio": 0.582010582010582,
+      "p_enriched_in_pos": 0.8824549029276683,
+      "verdict": "NEAR-INERT (touches <5% of both classes; must not be claimed as a working filter)",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "max_cysteines = 4 (hypothetical cap)",
+      "purpose": "cap total disulfide burden rather than ban cysteine outright",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 113,
+      "removed_neg": 3,
+      "rate_pos": 0.29894179894179895,
+      "rate_neg": 0.13636363636363635,
+      "ratio": 2.1922398589065257,
+      "p_enriched_in_pos": 0.07612841723982608,
+      "verdict": "harmful trend (not significant)",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "max_hydrophobic_run <= 5",
+      "purpose": "long hydrophobic stretches drive aggregation",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 92,
+      "removed_neg": 7,
+      "rate_pos": 0.24338624338624337,
+      "rate_neg": 0.3181818181818182,
+      "ratio": 0.764928193499622,
+      "p_enriched_in_pos": 0.8516809817534434,
+      "verdict": "HELPFUL",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "instability_index < 40",
+      "purpose": "ProtParam instability index: predicts poor expression stability",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 185,
+      "removed_neg": 12,
+      "rate_pos": 0.4894179894179894,
+      "rate_neg": 0.5454545454545454,
+      "ratio": 0.8972663139329806,
+      "p_enriched_in_pos": 0.7671693874992853,
+      "verdict": "HELPFUL",
+      "note": ""
+    },
+    {
+      "stage": "sequence_qc",
+      "rule": "gravy < 0.4",
+      "purpose": "overall hydropathy: a very hydrophobic chain expresses and purifies badly",
+      "claims": "expression",
+      "outcome": "expression",
+      "n_total": 400,
+      "n_pos": 378,
+      "n_neg": 22,
+      "removed_pos": 11,
+      "removed_neg": 0,
+      "rate_pos": 0.0291005291005291,
+      "rate_neg": 0.0,
+      "ratio": null,
+      "p_enriched_in_pos": 0.5323662365202982,
+      "verdict": "NEAR-INERT (touches <5% of both classes; must not be claimed as a working filter)",
+      "note": ""
+    }
+  ],
+  "threshold_decisions": [
+    {
+      "name": "ipsae_min",
+      "default": 0.61,
+      "higher_is_better": true,
+      "n_train": 188,
+      "auroc_train": 0.8190883190883191,
+      "auroc_ci": [
+        0.7465574548907882,
+        0.8834283000949668
+      ],
+      "separates": true,
+      "fitted_threshold": 0.0794655,
+      "decision": "refit on train",
+      "reason": "train AUROC 0.819, 95% CI [0.747, 0.883] clears 0.5: the feature really separates, so a cutoff fitted on train is fitting signal"
+    },
+    {
+      "name": "iptm",
+      "default": 0.5,
+      "higher_is_better": true,
+      "n_train": 188,
+      "auroc_train": 0.7137939221272555,
+      "auroc_ci": [
+        0.626273148148148,
+        0.7960618471035138
+      ],
+      "separates": true,
+      "fitted_threshold": 0.668,
+      "decision": "refit on train",
+      "reason": "train AUROC 0.714, 95% CI [0.626, 0.796] clears 0.5: the feature really separates, so a cutoff fitted on train is fitting signal"
+    },
+    {
+      "name": "pae_interaction",
+      "default": 10.0,
+      "higher_is_better": false,
+      "n_train": 0,
+      "auroc_train": null,
+      "auroc_ci": null,
+      "separates": false,
+      "fitted_threshold": null,
+      "decision": "keep default",
+      "reason": "not measurable on this benchmark: the field is absent for every record, so nothing can be fitted and nothing can be audited"
+    },
+    {
+      "name": "instability_index",
+      "default": 40.0,
+      "higher_is_better": false,
+      "n_train": 188,
+      "auroc_train": 0.39482431149097813,
+      "auroc_ci": [
+        0.28774928774928776,
+        0.5035671889838557
+      ],
+      "separates": false,
+      "fitted_threshold": null,
+      "decision": "keep default (not fitted)",
+      "reason": "train AUROC 0.395, 95% CI [0.288, 0.504] does not clear 0.5: chance cannot be ruled out, so a fitted cutoff would be noise. Default kept; whether the stage should exist at all is a separate question the audit answers"
+    },
+    {
+      "name": "gravy",
+      "default": 0.4,
+      "higher_is_better": false,
+      "n_train": 188,
+      "auroc_train": 0.46462488129154794,
+      "auroc_ci": [
+        0.3649038461538462,
+        0.5657763532763532
+      ],
+      "separates": false,
+      "fitted_threshold": null,
+      "decision": "keep default (not fitted)",
+      "reason": "train AUROC 0.465, 95% CI [0.365, 0.566] does not clear 0.5: chance cannot be ruled out, so a fitted cutoff would be noise. Default kept; whether the stage should exist at all is a separate question the audit answers"
+    },
+    {
+      "name": "max_hydrophobic_run",
+      "default": 5.0,
+      "higher_is_better": false,
+      "n_train": 188,
+      "auroc_train": 0.46462488129154794,
+      "auroc_ci": [
+        0.3479315052231719,
+        0.5764541785375119
+      ],
+      "separates": false,
+      "fitted_threshold": null,
+      "decision": "keep default (not fitted)",
+      "reason": "train AUROC 0.465, 95% CI [0.348, 0.576] does not clear 0.5: chance cannot be ruled out, so a fitted cutoff would be noise. Default kept; whether the stage should exist at all is a separate question the audit answers"
+    }
+  ],
+  "recommended_filters": {
+    "ipsae_min": 0.0795,
+    "iptm": 0.5,
+    "plddt_binder": 0.8,
+    "pae_interaction": 10.0,
+    "scrmsd": 2.0,
+    "require_even_cysteines": true,
+    "forbid_cysteine": false,
+    "max_cysteines": null,
+    "max_hydrophobic_run": 5,
+    "instability_index": null,
+    "gravy": 0.4
+  },
+  "holdout_before_af2": {
+    "label": "BEFORE -- defaults as shipped, AF2-fed interface stage (as benchmarked)",
+    "n_pool": 190,
+    "n_pool_pos": 27,
+    "n_survivors": 0,
+    "n_survivors_pos": 0,
+    "n_selected": 0,
+    "n_selected_pos": 0,
+    "expected_pos": 2.8421052631578947,
+    "enrichment_ratio": null,
+    "p_value": null,
+    "auroc_survivors": null,
+    "funnel": [
+      [
+        "generated",
+        190,
+        190
+      ],
+      [
+        "spec_compliance",
+        190,
+        190
+      ],
+      [
+        "dedupe",
+        190,
+        190
+      ],
+      [
+        "sequence_qc",
+        190,
+        20
+      ],
+      [
+        "self_consistency",
+        20,
+        20
+      ],
+      [
+        "interface_confidence",
+        20,
+        2
+      ],
+      [
+        "ipsae_threshold",
+        2,
+        0
+      ],
+      [
+        "diversity_select",
+        0,
+        0
+      ]
+    ],
+    "expected_pos_from_survivors": null,
+    "n_selected_pos_strict": null
+  },
+  "holdout_before_ours": {
+    "label": "BEFORE -- defaults as shipped, own-predictor interface stage",
+    "n_pool": 190,
+    "n_pool_pos": 27,
+    "n_survivors": 0,
+    "n_survivors_pos": 0,
+    "n_selected": 0,
+    "n_selected_pos": 0,
+    "expected_pos": 2.8421052631578947,
+    "enrichment_ratio": null,
+    "p_value": null,
+    "auroc_survivors": null,
+    "funnel": [
+      [
+        "generated",
+        190,
+        190
+      ],
+      [
+        "spec_compliance",
+        190,
+        190
+      ],
+      [
+        "dedupe",
+        190,
+        190
+      ],
+      [
+        "sequence_qc",
+        190,
+        20
+      ],
+      [
+        "self_consistency",
+        20,
+        20
+      ],
+      [
+        "interface_confidence",
+        20,
+        11
+      ],
+      [
+        "ipsae_threshold",
+        11,
+        0
+      ],
+      [
+        "diversity_select",
+        0,
+        0
+      ]
+    ],
+    "expected_pos_from_survivors": null,
+    "n_selected_pos_strict": null
+  },
+  "holdout_after": {
+    "label": "AFTER -- recommended cascade",
+    "n_pool": 190,
+    "n_pool_pos": 27,
+    "n_survivors": 37,
+    "n_survivors_pos": 15,
+    "n_selected": 20,
+    "n_selected_pos": 6,
+    "expected_pos": 2.8421052631578947,
+    "enrichment_ratio": 2.111111111111111,
+    "p_value": 0.0440548560528918,
+    "auroc_survivors": 0.4818181818181818,
+    "funnel": [
+      [
+        "generated",
+        190,
+        190
+      ],
+      [
+        "spec_compliance",
+        190,
+        190
+      ],
+      [
+        "dedupe",
+        190,
+        190
+      ],
+      [
+        "sequence_qc",
+        190,
+        126
+      ],
+      [
+        "self_consistency",
+        126,
+        126
+      ],
+      [
+        "interface_confidence",
+        126,
+        72
+      ],
+      [
+        "ipsae_threshold",
+        72,
+        37
+      ],
+      [
+        "diversity_select",
+        37,
+        20
+      ]
+    ],
+    "expected_pos_from_survivors": 8.108108108108109,
+    "n_selected_pos_strict": 8
+  },
+  "train_after_reference_only": {
+    "label": "AFTER -- recommended cascade, on TRAIN (for reference only)",
+    "n_pool": 188,
+    "n_pool_pos": 26,
+    "n_survivors": 33,
+    "n_survivors_pos": 15,
+    "n_selected": 20,
+    "n_selected_pos": 7,
+    "expected_pos": 2.765957446808511,
+    "enrichment_ratio": 2.5307692307692307,
+    "p_value": 0.009664317485852511,
+    "auroc_survivors": 0.45555555555555555,
+    "funnel": [
+      [
+        "generated",
+        188,
+        188
+      ],
+      [
+        "spec_compliance",
+        188,
+        188
+      ],
+      [
+        "dedupe",
+        188,
+        188
+      ],
+      [
+        "sequence_qc",
+        188,
+        117
+      ],
+      [
+        "self_consistency",
+        117,
+        117
+      ],
+      [
+        "interface_confidence",
+        117,
+        73
+      ],
+      [
+        "ipsae_threshold",
+        73,
+        33
+      ],
+      [
+        "diversity_select",
+        33,
+        20
+      ]
+    ],
+    "expected_pos_from_survivors": 9.090909090909092,
+    "n_selected_pos_strict": 9
+  },
+  "holdout_cysteine_variants": [
+    {
+      "label": "forbid cysteine (previous default)",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 15,
+      "n_survivors_pos": 3,
+      "n_selected": 15,
+      "n_selected_pos": 3,
+      "expected_pos": 2.1315789473684212,
+      "enrichment_ratio": 1.4074074074074072,
+      "p_value": 0.3609789009295883,
+      "auroc_survivors": 0.75,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          52
+        ],
+        [
+          "self_consistency",
+          52,
+          52
+        ],
+        [
+          "interface_confidence",
+          52,
+          31
+        ],
+        [
+          "ipsae_threshold",
+          31,
+          15
+        ],
+        [
+          "diversity_select",
+          15,
+          15
+        ]
+      ],
+      "expected_pos_from_survivors": 3.0,
+      "n_selected_pos_strict": 3
+    },
+    {
+      "label": "cysteine permitted (no rule)",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 42,
+      "n_survivors_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 5,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 1.7592592592592593,
+      "p_value": 0.132346778131647,
+      "auroc_survivors": 0.5012345679012346,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          147
+        ],
+        [
+          "self_consistency",
+          147,
+          147
+        ],
+        [
+          "interface_confidence",
+          147,
+          81
+        ],
+        [
+          "ipsae_threshold",
+          81,
+          42
+        ],
+        [
+          "diversity_select",
+          42,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 7.142857142857143,
+      "n_selected_pos_strict": 6
+    },
+    {
+      "label": "even count only (recommended)",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 37,
+      "n_survivors_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_survivors": 0.4818181818181818,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "diversity_select",
+          37,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 8.108108108108109,
+      "n_selected_pos_strict": 8
+    },
+    {
+      "label": "even count + cap 6",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 37,
+      "n_survivors_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_survivors": 0.4818181818181818,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "diversity_select",
+          37,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 8.108108108108109,
+      "n_selected_pos_strict": 8
+    },
+    {
+      "label": "even count + cap 4",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 21,
+      "n_survivors_pos": 6,
+      "n_selected": 20,
+      "n_selected_pos": 5,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 1.7592592592592593,
+      "p_value": 0.132346778131647,
+      "auroc_survivors": 0.6333333333333333,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          83
+        ],
+        [
+          "self_consistency",
+          83,
+          83
+        ],
+        [
+          "interface_confidence",
+          83,
+          46
+        ],
+        [
+          "ipsae_threshold",
+          46,
+          21
+        ],
+        [
+          "diversity_select",
+          21,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 5.714285714285714,
+      "n_selected_pos_strict": 6
+    }
+  ],
+  "holdout_sensitivity": [
+    {
+      "label": "the recommendation, intact",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 37,
+      "n_survivors_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_survivors": 0.4818181818181818,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "diversity_select",
+          37,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 8.108108108108109,
+      "n_selected_pos_strict": 8
+    },
+    {
+      "label": "`forbid_cysteine` back at True",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 15,
+      "n_survivors_pos": 3,
+      "n_selected": 15,
+      "n_selected_pos": 3,
+      "expected_pos": 2.1315789473684212,
+      "enrichment_ratio": 1.4074074074074072,
+      "p_value": 0.3609789009295883,
+      "auroc_survivors": 0.75,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          52
+        ],
+        [
+          "self_consistency",
+          52,
+          52
+        ],
+        [
+          "interface_confidence",
+          52,
+          31
+        ],
+        [
+          "ipsae_threshold",
+          31,
+          15
+        ],
+        [
+          "diversity_select",
+          15,
+          15
+        ]
+      ],
+      "expected_pos_from_survivors": 3.0,
+      "n_selected_pos_strict": 3
+    },
+    {
+      "label": "`require_even_cysteines` off",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 42,
+      "n_survivors_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 5,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 1.7592592592592593,
+      "p_value": 0.132346778131647,
+      "auroc_survivors": 0.5012345679012346,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          147
+        ],
+        [
+          "self_consistency",
+          147,
+          147
+        ],
+        [
+          "interface_confidence",
+          147,
+          81
+        ],
+        [
+          "ipsae_threshold",
+          81,
+          42
+        ],
+        [
+          "diversity_select",
+          42,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 7.142857142857143,
+      "n_selected_pos_strict": 6
+    },
+    {
+      "label": "`instability_index` back at 40.0",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 17,
+      "n_survivors_pos": 4,
+      "n_selected": 17,
+      "n_selected_pos": 4,
+      "expected_pos": 2.4157894736842107,
+      "enrichment_ratio": 1.6557734204793026,
+      "p_value": 0.20659752789265443,
+      "auroc_survivors": 0.5384615384615384,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          69
+        ],
+        [
+          "self_consistency",
+          69,
+          69
+        ],
+        [
+          "interface_confidence",
+          69,
+          35
+        ],
+        [
+          "ipsae_threshold",
+          35,
+          17
+        ],
+        [
+          "diversity_select",
+          17,
+          17
+        ]
+      ],
+      "expected_pos_from_survivors": 4.0,
+      "n_selected_pos_strict": 4
+    },
+    {
+      "label": "`ipsae_min` back at 0.61",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 5,
+      "n_survivors_pos": 2,
+      "n_selected": 5,
+      "n_selected_pos": 2,
+      "expected_pos": 0.7105263157894737,
+      "enrichment_ratio": 2.814814814814815,
+      "p_value": 0.14833656285513552,
+      "auroc_survivors": 0.5,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          5
+        ],
+        [
+          "diversity_select",
+          5,
+          5
+        ]
+      ],
+      "expected_pos_from_survivors": 2.0,
+      "n_selected_pos_strict": 2
+    },
+    {
+      "label": "`iptm` at the train-fitted 0.668 (not shipped)",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 35,
+      "n_survivors_pos": 14,
+      "n_selected": 20,
+      "n_selected_pos": 5,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 1.7592592592592593,
+      "p_value": 0.132346778131647,
+      "auroc_survivors": 0.4421768707482993,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          47
+        ],
+        [
+          "ipsae_threshold",
+          47,
+          35
+        ],
+        [
+          "diversity_select",
+          35,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 8.0,
+      "n_selected_pos_strict": 7
+    },
+    {
+      "label": "`max_hydrophobic_run` deleted as well",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 57,
+      "n_survivors_pos": 17,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_survivors": 0.5220588235294118,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          165
+        ],
+        [
+          "self_consistency",
+          165,
+          165
+        ],
+        [
+          "interface_confidence",
+          165,
+          96
+        ],
+        [
+          "ipsae_threshold",
+          96,
+          57
+        ],
+        [
+          "diversity_select",
+          57,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 5.964912280701754,
+      "n_selected_pos_strict": 6
+    },
+    {
+      "label": "`gravy` deleted as well",
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_survivors": 37,
+      "n_survivors_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_pos": 2.8421052631578947,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_survivors": 0.4818181818181818,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          127
+        ],
+        [
+          "self_consistency",
+          127,
+          127
+        ],
+        [
+          "interface_confidence",
+          127,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "diversity_select",
+          37,
+          20
+        ]
+      ],
+      "expected_pos_from_survivors": 8.108108108108109,
+      "n_selected_pos_strict": 8
+    }
+  ],
+  "not_shipped": {
+    "iptm": "fitted to 0.6680 on train and **not shipped**; the published 0.5 is kept. The reason is redundancy, decided on the train half alone. `iptm` and `ipsae_min` are two readings of the same Boltz-2 complex prediction, and on train they rank the designs nearly together (Spearman 0.786, above the 0.7 this audit treats as redundant). Of the 117 designs the fitted `iptm` cutoff removes on train, only 8 are ones the fitted `ipsae_min` cutoff had not already removed. So a second fitted cutoff on the same signal costs a further slice of the candidate pool to re-apply a confidence measure the cascade has already applied. One fitted cutoff per independent signal: `ipsae_min` gets it, because it separates better on train (AUROC 0.819 vs 0.714), and `iptm` stays the loose published sanity floor it was meant to be -- is there a predicted interface at all."
+  }
+}

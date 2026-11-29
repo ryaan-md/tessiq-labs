@@ -1,0 +1,23 @@
+# Section 7's second finding, measured live rather than quoted.
+#
+# The exposure check that refuses a campaign when a hotspot is buried was
+# measuring over every atom in the file, crystallographic water included --
+# water that is there because of how the crystal was grown, not because it
+# is part of the biology. It sits on the surface and shadows the protein.
+#
+# Produced by film/evidence/water-exposure.py, which runs the project's own
+# SASA code twice over each structure. Generated 2026-11-29.
+#
+# Water and cryoprotectants are now held out of the measurement. Glycans,
+# metals, cofactors and bound ligands are deliberately left in, because
+# those can genuinely cover a surface and a binder would have to deal with
+# them. Everything dropped is still reported in the validator's warning.
+
+$ film/evidence/water-exposure.py
+
+structure         residues   waters   buried, water in   water held out   wrongly buried
+1AKI chain A           129       78                 63               48               15
+1PPI chain A           496      393                347              267               80
+
+  -> 80 of 496 residues in 1PPI chain A were reported buried only
+     because 393 crystallographic waters were counted as protein.

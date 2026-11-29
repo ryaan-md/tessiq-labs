@@ -1,0 +1,26 @@
+Cross-path convergence vs. ipsae_min:
+Spearman rho, 95% CI, 219 scored pilot designs (one proposer, two searches)
+
+  by sequence identity
+                             -1.0                 0.0                +1.0
+                               |-------------------|-------------------|
+  pooled, all 219                                  |  [-#-]              +0.250
+    boltzgen/nanobody (n=50)              [----#-----]                   -0.176
+    boltzgen/peptide (n=50)                        |[-----#----]         +0.345
+    mosaic/miniprotein (n=40)                 [------#-----]             +0.080
+    mosaic/nanobody (n=40)                 [-----#------]                -0.080
+    mosaic/peptide (n=39)               [-----#------]                   -0.239
+  stratified, within cell                       [--#--]                  -0.004
+                               |-------------------|-------------------|
+
+  by structural tm score
+                             -1.0                 0.0                +1.0
+                               |-------------------|-------------------|
+  pooled, all 219                                  |     [-#-]           +0.398
+    boltzgen/nanobody (n=50)             [----#-----]                    -0.235
+    boltzgen/peptide (n=50)                      [-----#----]            +0.187
+    mosaic/miniprotein (n=40)               [------#-----]               -0.015
+    mosaic/nanobody (n=40)                         |   [----#---]        +0.446
+    mosaic/peptide (n=39)              [-----#-----]                     -0.321
+  stratified, within cell                        [-#--]                  +0.014
+                               |-------------------|-------------------|

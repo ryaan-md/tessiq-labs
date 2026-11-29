@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv (Python 3.12)
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: "Makefile"
+
+      - name: Set up environment (make setup)
+        run: make setup
+
+      - name: Run test suite
+        run: make test
+
+      - name: Validate target
+        run: make validate
+
+      - name: Generate design specs
+        run: make specs
+
+      - name: Dry run (synthesize records + build CSV)
+        run: make demo
+
+      - name: Check stage outputs are non-empty
+        run: |
+          set -euo pipefail
+
+          specs_dir="out/pdl1_demo/specs"
+          if [ -z "$(find "$specs_dir" -type f -print -quit 2>/dev/null)" ]; then
+            echo "::error::no spec files found under $specs_dir" >&2
+            exit 1
+          fi
+
+          csv="$(find out/pdl1_demo -maxdepth 1 -name 'pdl1_demo_top*.csv' -print -quit)"
+          if [ -z "$csv" ] || [ ! -s "$csv" ]; then
+            echo "::error::demo CSV is missing or empty" >&2
+            exit 1
+          fi

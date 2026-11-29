@@ -1,0 +1,346 @@
+# ---------------------------------------------------------------------------
+# REAL CAMPAIGN TEMPLATE -- complete except for the four values that need the
+# actual target file. Every one of those is marked REPLACE below.
+#
+# This file is deliberately NOT loadable as it stands: `load_config` checks
+# that `target.structure` exists, so `make validate TARGET=targets/campaign.yaml`
+# fails with "target.structure not found" until the real structure is dropped
+# in. That is the intended behaviour -- a template that silently validated
+# would be a template that could be run by accident.
+#
+# WHEN THE STRUCTURE AND BINDING SITE ARRIVE, in order:
+#
+#   1. Drop the structure in targets/structures/.
+#
+#      If it is a co-crystal or has more than one chain, isolate the target
+#      chain first -- a binding partner left in the file physically occupies
+#      the interface and makes the very hotspots you want read as buried:
+#
+#        python pipeline/fetch_structure.py        # (or, by identifier)
+#        python -c "import sys; sys.path.insert(0,'pipeline'); \
+#                   import fetch_structure as fs; \
+#                   fs.extract_chain('targets/raw/XXXX.cif','A', \
+#                                    'targets/structures/target.cif')"
+#
+#      Or do the whole thing in one command, which also writes and validates
+#      a config for you:
+#
+#        ./run.py init targets/campaign.yaml --pdb XXXX --chain A \
+#                 --partner-chain B          # hotspots from the real contacts
+#
+#   2. Set target.structure and target.chain below.
+#
+#   3. Convert the supplied binding site into `hotspots`.
+#
+#      Write plain integers (123, not Y123) and set `numbering` to match how
+#      they were given to you:
+#
+#        author      the numbers printed in the PDB/CIF file and in papers.
+#                    This is almost always what you are handed.
+#        sequential  1-based position counting OBSERVED residues from the
+#                    start of the chain. NOT author-minus-offset: any gap in
+#                    the density shifts it.
+#
+#      Getting this wrong is the single most common silent failure in this
+#      pipeline -- the run completes, the designs score well, and they are
+#      aimed at the wrong patch of surface. Nothing downstream catches it.
+#
+#      If you have a reference complex instead of a residue list, compute the
+#      hotspots rather than guessing them:
+#
+#        python pipeline/find_epitope.py <complex.cif> <target_chain> <partner_chain>
+#
+#   4. Run the gate, and actually read it:
+#
+#        make validate TARGET=targets/campaign.yaml
+#
+#      Check the `residue` column against what you expect -- that 123 really
+#      comes back as a tyrosine. That one-line eyeball is the cheapest
+#      defence against a wasted campaign. Also check:
+#        - no hotspot is reported BURIED (a hard error; it means either the
+#          wrong numbering convention or the wrong residue)
+#        - max pairwise CA-CA is under ~15 A, so the site fits one interface
+#        - `crop` reads `off (full chain)` unless you deliberately cropped
+# ---------------------------------------------------------------------------
+
+name: REPLACE_campaign_name          # REPLACE: short slug, e.g. target_v1.
+                                     # Names out/<name>/, so keep it a path-safe
+                                     # identifier.
+
+description: >
+  REPLACE: one or two sentences on the target and why this site. Written into
+  the submission bundle and the pitch, so write it for a judge, not for
+  yourself.
+
+seed: 0
+
+target:
+  structure: REPLACE/path/to/structure.cif   # REPLACE. Relative paths resolve
+                                             # against the repo root. Prefer
+                                             # mmCIF: for a chain containing
+                                             # modified residues, BoltzGen
+                                             # needs explicit polymer
+                                             # membership, which a bare PDB
+                                             # file may not carry (see
+                                             # docs/TOOL_FACTS.md section 2).
+  chain: REPLACE_CHAIN_ID                    # REPLACE: e.g. A. Must be the
+                                             # target chain in isolation.
+  numbering: author                          # 'author' or 'sequential' -- see
+                                             # step 3 above. Leave as 'author'
+                                             # unless you were given
+                                             # sequential indices.
+
+  # Optional domain crop. ABSENT = off, which is the default and what this
+  # campaign should use.
+  #
+  # Only turn this on if a measurement says the full target does not fit:
+  #
+  #   modal run --detach modal/probe_score_memory.py --config targets/campaign.yaml
+  #
+  # That probe reports Boltz-2's peak GPU memory for this exact target in the
+  # scoring stage. Crop only if it OOMs or runs uncomfortably close to the
+  # card. Cropping throws away real structure, and if the site turns out to
+  # sit against the surface you removed, the campaign is wrong.
+  #
+  # start/end are AUTHOR numbers, inclusive, and require numbering: author.
+  # Author numbering is preserved through the crop, so hotspots below stay
+  # written in full-length numbering and anything shown to a judge stays
+  # expressible in the original protein's numbering. Whether a crop happened
+  # and which range it covers is recorded in out/<name>/validation.json.
+  # See pipeline/crop.py.
+  #
+  # crop:
+  #   start: REPLACE_DOMAIN_START
+  #   end: REPLACE_DOMAIN_END
+
+# REPLACE: the binding site, as plain integers in the `numbering` convention
+# declared above. 3-6 residues is the usual range: fewer and the binder may
+# dock anywhere nearby, more and the site is over-constrained. They must sit
+# within one contactable patch (~15 A CA-CA), which `make validate` checks.
+hotspots:
+  - REPLACE_HOTSPOT_1
+  - REPLACE_HOTSPOT_2
+  - REPLACE_HOTSPOT_3
+
+# Residues to steer the binder away from: glycosylation sites, crystal-contact
+# artefacts, a neighbouring site that must stay free. Same numbering
+# convention as `hotspots`. Empty is fine.
+avoid: []
+
+# ---------------------------------------------------------------------------
+# GENERATION BUDGET -- derived from the measured survival rate, not chosen.
+#
+# THE ONE LINE, IF YOU READ NOTHING ELSE HERE:
+#
+#     At the measured 63.5% survival rate, a 20-design shortlist needs
+#     50 candidates and costs about $5.
+#
+# READ THE FLOOR WARNING BELOW BEFORE DISPATCHING AT THIS TOTAL. The
+# arithmetic is sound and the input is measured, but 50 is small enough that
+# survival is no longer the constraint that should set campaign size.
+#
+# THE RETUNE LANDED AND THE RATE HAS BEEN MEASURED. The post-audit cascade
+# was re-run over the pilot's own 219 already-scored candidates -- same
+# records, same `pipeline/selection.py`, no re-scoring -- and 139 survived
+# every filter against the pre-audit cascade's 10.
+#
+# This block and the weights below are the same ones targets/pdl1.yaml carries,
+# kept rather than re-derived. The full argument for every number, and the
+# before/after funnel stage by stage, is in that file's comments; the short
+# version:
+#
+#     219 pilot candidates through the post-audit cascade leave 139
+#     => survival_rate 139/219 = 0.6347  (was 10/219 = 0.0457 pre-audit)
+#     required = ceil(20 shortlist x 1.5 headroom / 0.635) = 48
+#     total    = 50    (rounded up to a multiple of 9 + 1, so every share
+#                       below is an exact integer)
+#     expected survivors = 31.8;  cost at $0.102/candidate ~ $5
+#
+# headroom is 1.5 rather than 1.0 because the survivor count is a binomial
+# draw: at the bare expectation of 32 candidates the standard deviation is
+# 2.7 survivors against an expectation of 20.3, so about half of all runs
+# would land under the 20-design cap.
+#
+# THE FLOOR WARNING: SURVIVAL IS NO LONGER THE BINDING CONSTRAINT. At 4.6%
+# survival alone set the size. At 63.5% it does not, and two considerations
+# this arithmetic does not express now argue for a floor above 50: the
+# shortlist is scored on diversity and fold supply scales with pool size (the
+# pilot's 219-candidate pool held 22 fold clusters and its top 20 by score
+# collapsed to one), and the organisers' own guidance is "a few hundred",
+# which 660 sat inside and 50 does not. Whether to hold a floor, and where,
+# is a campaign decision this file does not make -- and raising `shortlist`
+# or `headroom` to manufacture a bigger total would be tuning inputs to reach
+# a wanted answer.
+#
+# EDIT ONE LINE WHEN THE CASCADE CHANGES AGAIN. `survival_rate` is the only
+# measurement here. Change it and the total, both path shares and all three
+# per-format counts re-derive.
+#
+# `shortlist` IS NOT THE SUBMITTED-SET SIZE, and no longer equals it. It is a
+# generation-sizing input: how many surviving designs this budget is meant to
+# produce, which is what the arithmetic above solves for. It used to be 20
+# because the previous round capped a submission at 20 per target; the current
+# round states no cap and the submitted set is now 50
+# (submission/build_bundle.py's DEFAULT_SUBMITTED_SET_SIZE), so the two
+# numbers have come apart and this one has NOT been raised to follow.
+#
+# What that costs, stated rather than hidden: at 20 this budget generates for
+# ~20 survivors, so a campaign run on it will usually hand the upload file
+# around 32 designs rather than 50, and the submitted set will be whatever
+# the cascade actually produced. That is strictly more than the 20 this file
+# used to permit, so nothing regresses -- but it is not 50 either. Raising
+# `shortlist` raises `total` and therefore real GPU spend (50 candidates to
+# ~127, roughly $5 to $13), which is a campaign decision about money and not
+# one the submission format should make by implication. Decide it alongside
+# the floor warning above.
+#
+# Deliberately NOT BoltzGen's own 10,000-60,000 production recommendation,
+# which is tuned for a different objective than a 20-design submission judged
+# on quality and diversity. 660 sat in the "a few hundred" band the
+# organisers advise; 50 is below it, which is the floor warning above.
+# ---------------------------------------------------------------------------
+budget:
+  survival_rate: 0.635       # MEASURED: 139 survivors / 219 candidates --
+                             # the pilot's scored candidates re-run through
+                             # the post-audit cascade (139/219 = 0.6347).
+                             # Supersedes the pre-audit 0.046 (10/219).
+  shortlist: 20              # survivors this budget generates for -- NOT the
+                             # submitted-set size (now 50, and no longer a
+                             # cap); see the note above before changing it
+  headroom: 1.5              # the binomial argument above
+
+  # The two generation paths, as integer proportions: nine candidates from the
+  # wide path for every one from the deep path.
+  #
+  #   boltzgen   45 -- WIDE. Independent one-shot draws, cheap each, and they
+  #     shard perfectly across GPUs, so breadth costs dollars roughly linearly
+  #     and wall-clock barely at all. This is where coverage comes from.
+  #
+  #   mosaic      5 -- DEEP, and narrow on purpose: its proposer IS BoltzGen
+  #     (docs/JUSTIFICATION.md section 4) so extra breadth here is correlated
+  #     with the wide path's; one refinement start is a gradient loop through
+  #     Boltz-2, an order of magnitude more GPU-seconds than a BoltzGen draw;
+  #     and its edge is that it optimises the differentiable ipSAE term
+  #     directly -- the metric the 0.61 threshold is defined on. Few starts
+  #     pushed hard, not many pushed lightly.
+  paths:
+    boltzgen: 9
+    mosaic: 1
+
+# Each format's share of the WIDE path's 45 candidates, as integer weights.
+# 5:2:2 is the proportion this repository already reasoned about and the pilot
+# ran on: miniprotein 25, peptide 10, nanobody 10. Three formats rather than
+# one is what lets `diversity.min_formats` guarantee the submitted set is not
+# all one architecture.
+#
+# All 45 are kept as candidates: specgen sets BoltzGen's own `--budget` (its
+# ranked-set cut) to the format's design count, so nothing paid for is thrown
+# away before the cascade sees it. The cross-format cut belongs to
+# pipeline/selection.py, on the full pool.
+#
+# scFv is not offered: neither BoltzGen nor Mosaic supports it, and specgen
+# refuses it rather than pretending (docs/TOOL_FACTS.md section 2).
+binders:
+  - format: miniprotein      # BoltzGen protocol: protein-anything
+    length_min: 55
+    length_max: 85
+    weight: 5
+
+  - format: peptide          # BoltzGen protocol: peptide-anything
+    length_min: 14
+    length_max: 28
+    weight: 2
+
+  - format: nanobody         # BoltzGen protocol: nanobody-anything (CDR redesign)
+    length_min: 115
+    length_max: 130
+    weight: 2
+
+# Filter cascade. EVERY value here is written out explicitly rather than
+# inherited from FilterSpec, because each one is now a measured decision and a
+# campaign should not be able to change its own filtering by picking up a
+# different default later.
+#
+# The measurements: 378 EGFR round-2 designs with real laboratory binding
+# outcomes and 400 with real expression outcomes, per-stage, in
+# egfr_groundtruth/CASCADE_AUDIT.md (regenerate with
+# egfr_groundtruth/stage_audit.py --write). Thresholds that were refitted were
+# fitted on that benchmark's train half and quoted from its held-out half.
+# ipsae_min is min(binder->target, target->binder) -- see pipeline/ipsae_parse.py
+# for why that is not what ipsae.py prints.
+filters:
+  # REFIT on the train half. The published 0.61 admitted 5 of 190 held-out
+  # designs: too few to fill a 20-design submission at all. The score is
+  # sound (AUROC 0.756); the cutoff was calibrated for a different score
+  # population.
+  ipsae_min: 0.0795
+  # UNCHANGED, and deliberately not the fitted value. A train fit gave 0.668,
+  # but iptm and ipsae_min read the same Boltz-2 prediction (Spearman 0.786 on
+  # train) and the fitted iptm cutoff removes only 8 designs there that the
+  # fitted ipsae_min cutoff had not already removed. One fitted cutoff per
+  # independent signal; iptm stays the loose "is there an interface at all"
+  # floor. See CASCADE_AUDIT.md section 3.
+  iptm: 0.50
+  plddt_binder: 0.80
+  # UNAUDITED: the benchmark's scoring run recorded no pae_interaction, so
+  # this dataset says nothing about this threshold either way. Published value
+  # kept -- unmeasured is not the same as shown-to-be-useless.
+  pae_interaction: 10.0
+  # UNAUDITED for the same reason: no scrmsd in the benchmark's records.
+  scrmsd: 2.0
+  # KEPT, and now evidenced: all 53 real binders in the benchmark have an
+  # EVEN cysteine count, so this rule removed none of them while removing
+  # 14.5% of the non-binders. An even count permits properly paired
+  # disulfides and still excludes a lone unpaired thiol.
+  require_even_cysteines: true
+  # DELETED (was true). 40 of the 53 designs that genuinely bound the target
+  # in the laboratory -- 75.5% -- contain a cysteine, and the rule removed
+  # binders at 1.39x the rate it removed non-binders (p=0.002). The cost of
+  # permitting them, stated plainly: 8.9% of cysteine-containing designs
+  # failed to express against 0.6% of cysteine-free ones. require_even_cysteines
+  # above keeps the part of the rule the evidence supports.
+  forbid_cysteine: false
+  # No cap. Evaluated: a cap at 6 removes no real binder and one non-binder;
+  # a cap at 4 removes 58.5% of the real binders. The knob is off, and the
+  # choice is on the record rather than implied.
+  max_cysteines: null
+  # KEPT. Removes binders at 0.83x the non-binder rate, and deleting it drops
+  # the held-out survivor binder rate from 40.5% to 29.8%. Not refitted: it
+  # does not separate on the train half, so a fitted cutoff would be noise.
+  max_hydrophobic_run: 5
+  # DELETED (was 40.0), on two independent measurements. Against binding it
+  # removed 69.8% of real binders vs 45.5% of non-binders (1.53x, p=0.001).
+  # Against EXPRESSION -- the only outcome it claims to predict -- it showed
+  # no discrimination at all: 48.9% of designs that expressed vs 54.5% of
+  # those that did not. null means the gate is not applied.
+  instability_index: null
+  # KEPT but near-inert here: removes 11 designs of 400 and no binders.
+  # Deleting it on that evidence would itself be fitting noise. It must not
+  # be described as a filter shown to work.
+  gravy: 0.4
+
+# Diversity is explicitly scored by the evaluation rubric, and ranking purely
+# by score collapses onto one sequence family. Cluster first, then take the
+# best member of each cluster. Same values as targets/pdl1.yaml.
+diversity:
+  cluster_identity: 0.60
+  max_per_cluster: 2
+  min_formats: 2
+  structural_identity: 0.50
+  max_per_fold_cluster: 2
+
+# How many designs this campaign ranks into its deliverable CSV, and so the
+# most that can ever reach the upload file.
+#
+# 50, matching submission/build_bundle.py's DEFAULT_SUBMITTED_SET_SIZE and
+# targets/pdl1.yaml's own n_final. The organisers state NO per-team design
+# cap this round, and the instruction is to produce the top 50 ranked and cut
+# later if needed -- so the number here must not be the thing that does the
+# cutting. It was 20, copied from the previous round's per-target limit, and
+# that made this file a second hard copy of a cap that no longer exists:
+# whatever `--competition-cap` asked for, only 20 designs existed to submit.
+#
+# The cut now belongs to `build_bundle.py --competition-cap` alone, which
+# re-runs this campaign's own diversity-aware selection at whatever size is
+# chosen. Submitting 20 is still one flag away; it is no longer baked in here.
+n_final: 50

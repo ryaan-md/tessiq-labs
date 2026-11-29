@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-11-29T11:57:14.271550+00:00",
+  "source_campaign_dir_name": "gc_5ljy",
+  "source_csv": "gc_5ljy_top50.csv",
+  "n_designs": 25,
+  "n_synthetic_rows": 0,
+  "funnel_json_present": true,
+  "validation_json_present": true,
+  "rationale_json_present": true,
+  "novelty": {
+    "positive_control_present": true,
+    "declared_contamination_warning_count": 0
+  },
+  "competition_csv": {
+    "filename": "competition_submission.csv",
+    "columns": [
+      "name",
+      "sequence"
+    ],
+    "submitted_set_size": 20,
+    "set_size_reason": "Original 654-design run; best 20 by ipSAE with diversity (relaxed developability gates per Overath 2025)",
+    "set_size_reason_stated": true,
+    "averaging_risk": "**Unresolved: how many designs to submit may be a scored choice.** The previous round's published scoring repository ranked entrants by the **average** score across their whole submitted collection. Under that rule every design below a set's own mean lowers the rank, submitting more actively hurts, and the right size is small. The current round's requirements page says nothing about it either way, so we do not know whether it still applies. This bundle is ranked best design first, which protects us if the organisers take a top-N of the file -- and does nothing for us if they average the whole of it. The count is therefore a live decision, not a setting: it is `--competition-cap`, and `pipeline/set_size_curve.py` measures what each size costs in collection mean and buys in distinct clusters if the averaging rule turns out to hold.",
+    "n_rows": 20,
+    "diversity_reselected": true,
+    "selection_note": "re-ran the campaign's own diversity-aware selection at the submitted-set size of 20 (instead of truncating the full ranked set by score alone), so the submitted rows carry the same cluster/fold-spread guarantee the full set does",
+    "molecule_class_counts": {
+      "nanobody": 5,
+      "protein": 15
+    },
+    "binder_format_normalizations": []
+  },
+  "companion_csv": {
+    "filename": "submitted_designs_with_metrics.csv",
+    "n_rows": 20,
+    "columns": [
+      "name",
+      "submitted_rank",
+      "molecule_class",
+      "rank",
+      "design_id",
+      "sequence",
+      "length",
+      "binder_format",
+      "generator",
+      "ipsae_min",
+      "ipsae_consensus",
+      "ipsae_source",
+      "ipsae_binder_to_target",
+      "ipsae_target_to_binder",
+      "ipsae_max",
+      "esmfold2_ipsae_min",
+      "ipsae_disagreement",
+      "iptm",
+      "ptm",
+      "plddt_binder",
+      "pae_interaction",
+      "pdockq",
+      "pdockq2",
+      "lis",
+      "scrmsd",
+      "scrmsd_binder_alone",
+      "design_model_score",
+      "cluster_id",
+      "fold_cluster_id",
+      "selection_reason",
+      "cysteine_count",
+      "gravy",
+      "instability_index",
+      "isoelectric_point",
+      "molecular_weight",
+      "max_hydrophobic_run",
+      "liability_count",
+      "liabilities",
+      "structure_file",
+      "notes"
+    ]
+  },
+  "tools_note": {
+    "filename": "TOOLS.md",
+    "tools": [
+      {
+        "role": "generate",
+        "name": "BoltzGen",
+        "version": "0.3.2",
+        "pinned_in": "modal/app_boltzgen.py",
+        "note": "one-shot binder generation, the wide path"
+      },
+      {
+        "role": "generate",
+        "name": "Mosaic (escalante-bio/mosaic)",
+        "version": "6349d9e",
+        "pinned_in": "modal/app_mosaic.py",
+        "note": "gradient refinement against the differentiable ipSAE term, the deep path; a git commit, not a release"
+      },
+      {
+        "role": "predict structures",
+        "name": "Boltz-2",
+        "version": "2.2.0",
+        "pinned_in": "modal/app_score.py",
+        "note": "co-folding of each design with the target"
+      },
+      {
+        "role": "score",
+        "name": "ipSAE (dunbracklab/IPSAE, ipsae.py)",
+        "version": null,
+        "pinned_in": null,
+        "note": "the ranking metric, run as the authors' own script against Boltz-2's output. Cloned at build time from the repository's default branch and NOT pinned to a commit: stated rather than implied, because it means a rebuild could score against a different revision"
+      }
+    ]
+  },
+  "format_validation": {
+    "submitted_set_size": 20,
+    "n_rows": 20,
+    "rank_order_checked_against_ranked_set": true,
+    "nonstandard_residues_allowed": false,
+    "source_notes": {
+      "ORGANISERS": "stated on the organisers' pages for this round",
+      "CHOICE": "OUR OWN CHOICE of how many designs to submit -- the organisers state no per-team cap for this round",
+      "PACKAGE": "integrity of a package this repo built; not a published rule"
+    },
+    "rules": [
+      {
+        "rule": "columns",
+        "statement": "the CSV's columns are exactly ['name', 'sequence'], in that order",
+        "source": "ORGANISERS",
+        "verdict": "passed"
+      },
+      {
+        "rule": "row_count",
+        "statement": "the CSV carries at least one design and at most the submitted-set size this bundle declares",
+        "source": "CHOICE",
+        "verdict": "passed"
+      },
+      {
+        "rule": "rank_order",
+        "statement": "rows are in our own rank order, best design first",
+        "source": "ORGANISERS",
+        "verdict": "passed"
+      },
+      {
+        "rule": "single_chain",
+        "statement": "every design is one chain: one unbroken run of residue letters, with no chain separator, whitespace or padding",
+        "source": "ORGANISERS",
+        "verdict": "passed"
+      },
+      {
+        "rule": "length",
+        "statement": "every design is at most 250 residues (the organisers' ceiling) and at least 10 (ours: the organisers state no floor, and a shorter cell is a packaging accident rather than a binder)",
+        "source": "ORGANISERS",
+        "verdict": "passed"
+      },
+      {
+        "rule": "residue_alphabet",
+        "statement": "every residue is one of the 20 standard amino acids, uppercase",
+        "source": "ORGANISERS",
+        "verdict": "passed"
+      },
+      {
+        "rule": "name_present",
+        "statement": "every design has a name, with no leading or trailing whitespace",
+        "source": "PACKAGE",
+        "verdict": "passed"
+      },
+      {
+        "rule": "name_unique",
+        "statement": "no design name appears twice",
+        "source": "PACKAGE",
+        "verdict": "passed"
+      },
+      {
+        "rule": "sequence_unique",
+        "statement": "no sequence appears twice (a duplicate spends a row of the submitted set without adding a design)",
+        "source": "PACKAGE",
+        "verdict": "passed"
+      },
+      {
+        "rule": "encoding",
+        "statement": "the file is plain ASCII with no byte-order mark and no ragged or blank rows",
+        "source": "PACKAGE",
+        "verdict": "passed"
+      },
+      {
+        "rule": "known_design",
+        "statement": "every submitted row is a design the ranked set actually contains, carrying that design's own sequence",
+        "source": "PACKAGE",
+        "verdict": "passed"
+      },
+      {
+        "rule": "best_overall_first",
+        "statement": "row 1 is the full ranked set's own best design, as the bundle's SUBMISSION.md states it is",
+        "source": "PACKAGE",
+        "verdict": "passed"
+      }
+    ]
+  },
+  "complexes": {
+    "included": [
+      "boltzgen_miniprotein_miniprotein-02of06_gc_5ljy_miniprotein_31",
+      "mosaic_refine_miniprotein_refine-02of10_0001_refine_denovo",
+      "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_50",
+      "boltzgen_miniprotein_miniprotein-03of06_gc_5ljy_miniprotein_36",
+      "boltzgen_peptide_peptide-01of02_gc_5ljy_peptide_49",
+      "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_36",
+      "boltzgen_miniprotein_miniprotein-04of06_gc_5ljy_miniprotein_32",
+      "boltzgen_miniprotein_miniprotein-02of06_gc_5ljy_miniprotein_05",
+      "mosaic_refine_miniprotein_refine-00of10_0004_refine_denovo",
+      "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_21",
+      "boltzgen_nanobody_nanobody-01of02_gc_5ljy_nanobody_12",
+      "boltzgen_nanobody_nanobody-00of02_gc_5ljy_nanobody_13",
+      "mosaic_refine_miniprotein_refine-04of10_0001_refine_denovo",
+      "boltzgen_nanobody_nanobody-00of02_gc_5ljy_nanobody_20",
+      "mosaic_refine_miniprotein_refine-02of10_0003_refine_denovo",
+      "boltzgen_nanobody_nanobody-01of02_gc_5ljy_nanobody_08",
+      "boltzgen_nanobody_nanobody-01of02_gc_5ljy_nanobody_07",
+      "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_29",
+      "mosaic_refine_miniprotein_refine-01of10_0005_refine_denovo",
+      "mosaic_refine_miniprotein_refine-04of10_0004_refine_denovo",
+      "boltzgen_miniprotein_miniprotein-01of06_gc_5ljy_miniprotein_46",
+      "boltzgen_miniprotein_miniprotein-04of06_gc_5ljy_miniprotein_23",
+      "mosaic_refine_miniprotein_refine-08of10_0005_refine_denovo",
+      "boltzgen_miniprotein_miniprotein-04of06_gc_5ljy_miniprotein_34",
+      "boltzgen_miniprotein_miniprotein-05of06_gc_5ljy_miniprotein_36"
+    ],
+    "missing_on_disk": [],
+    "not_recorded_count": 0,
+    "sequence_check": {
+      "matched": [
+        "boltzgen_miniprotein_miniprotein-02of06_gc_5ljy_miniprotein_31",
+        "mosaic_refine_miniprotein_refine-02of10_0001_refine_denovo",
+        "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_50",
+        "boltzgen_miniprotein_miniprotein-03of06_gc_5ljy_miniprotein_36",
+        "boltzgen_peptide_peptide-01of02_gc_5ljy_peptide_49",
+        "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_36",
+        "boltzgen_miniprotein_miniprotein-04of06_gc_5ljy_miniprotein_32",
+        "boltzgen_miniprotein_miniprotein-02of06_gc_5ljy_miniprotein_05",
+        "mosaic_refine_miniprotein_refine-00of10_0004_refine_denovo",
+        "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_21",
+        "boltzgen_nanobody_nanobody-01of02_gc_5ljy_nanobody_12",
+        "boltzgen_nanobody_nanobody-00of02_gc_5ljy_nanobody_13",
+        "mosaic_refine_miniprotein_refine-04of10_0001_refine_denovo",
+        "boltzgen_nanobody_nanobody-00of02_gc_5ljy_nanobody_20",
+        "mosaic_refine_miniprotein_refine-02of10_0003_refine_denovo",
+        "boltzgen_nanobody_nanobody-01of02_gc_5ljy_nanobody_08",
+        "boltzgen_nanobody_nanobody-01of02_gc_5ljy_nanobody_07",
+        "boltzgen_miniprotein_miniprotein-00of06_gc_5ljy_miniprotein_29",
+        "mosaic_refine_miniprotein_refine-01of10_0005_refine_denovo",
+        "mosaic_refine_miniprotein_refine-04of10_0004_refine_denovo",
+        "boltzgen_miniprotein_miniprotein-01of06_gc_5ljy_miniprotein_46",
+        "boltzgen_miniprotein_miniprotein-04of06_gc_5ljy_miniprotein_23",
+        "mosaic_refine_miniprotein_refine-08of10_0005_refine_denovo",
+        "boltzgen_miniprotein_miniprotein-04of06_gc_5ljy_miniprotein_34",
+        "boltzgen_miniprotein_miniprotein-05of06_gc_5ljy_miniprotein_36"
+      ],
+      "mismatched": [],
+      "unreadable": []
+    }
+  }
+}

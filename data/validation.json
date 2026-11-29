@@ -91,7 +91,7 @@
     248
   ],
   "max_pairwise_ca_A": 14.85,
-  "structure_used": "/Users/ryaansultan/code/tessiq/input/5ljy_A.pdb",
+  "structure_used": "input/5ljy_A.pdb",
   "crop": null,
   "sasa_available": true,
   "errors": [],

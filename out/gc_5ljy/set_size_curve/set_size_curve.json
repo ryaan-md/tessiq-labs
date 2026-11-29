@@ -1,0 +1,937 @@
+{
+  "pool": {
+    "source": "out/gc_5ljy/scored/records.jsonl",
+    "n_rows_read": 654,
+    "n_pool": 654,
+    "score_column": "ipsae_min",
+    "dropped_no_score": 0,
+    "dropped_below_min_score": 0,
+    "min_score_floor": null,
+    "n_structures_resolved": 654,
+    "n_structures_unresolved": 0,
+    "structure_root": null
+  },
+  "diversity_spec": {
+    "cluster_identity": 0.6,
+    "max_per_cluster": 2,
+    "min_formats": 2,
+    "structural_identity": 0.5,
+    "max_per_fold_cluster": 2
+  },
+  "diversity_spec_source": "pipeline/config.py DiversitySpec defaults",
+  "confidence_floor": 0.0795,
+  "confidence_floor_source": "pipeline/config.py FilterSpec.ipsae_min (refit on the EGFR ground-truth train half; see egfr_groundtruth/CASCADE_AUDIT.md)",
+  "fold_clusters_computed": false,
+  "fold_clusters_reason": "tmtools is not installed (No module named 'tmtools'); install it (`pip install tmtools`) to enable structural diversity, or ignore this -- selection and reporting fall back to sequence identity alone.",
+  "pool_seq_clusters": 397,
+  "pool_fold_clusters": null,
+  "points": [
+    {
+      "set_size": 5,
+      "n_selected": 5,
+      "collection_mean": 0.45558620000000005,
+      "lowest_included": 0.343218,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 5,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 6,
+      "n_selected": 6,
+      "collection_mean": 0.4370678333333333,
+      "lowest_included": 0.343218,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 6,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 7,
+      "n_selected": 7,
+      "collection_mean": 0.42298471428571427,
+      "lowest_included": 0.338486,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 7,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 8,
+      "n_selected": 8,
+      "collection_mean": 0.40877075,
+      "lowest_included": 0.309273,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 8,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 9,
+      "n_selected": 9,
+      "collection_mean": 0.393523,
+      "lowest_included": 0.271541,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 9,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 10,
+      "n_selected": 10,
+      "collection_mean": 0.3811426,
+      "lowest_included": 0.269719,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 10,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 11,
+      "n_selected": 11,
+      "collection_mean": 0.3705637272727273,
+      "lowest_included": 0.264775,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 11,
+      "n_fold_clusters": null,
+      "n_formats": 2
+    },
+    {
+      "set_size": 12,
+      "n_selected": 12,
+      "collection_mean": 0.3609864166666667,
+      "lowest_included": 0.255636,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 12,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 13,
+      "n_selected": 13,
+      "collection_mean": 0.35274876923076925,
+      "lowest_included": 0.253897,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 13,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 14,
+      "n_selected": 14,
+      "collection_mean": 0.3451104285714286,
+      "lowest_included": 0.245812,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 14,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 15,
+      "n_selected": 15,
+      "collection_mean": 0.33787306666666667,
+      "lowest_included": 0.23655,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 15,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 16,
+      "n_selected": 16,
+      "collection_mean": 0.3308005,
+      "lowest_included": 0.224712,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 16,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 17,
+      "n_selected": 17,
+      "collection_mean": 0.3240455882352941,
+      "lowest_included": 0.215967,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 17,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 18,
+      "n_selected": 18,
+      "collection_mean": 0.31787305555555556,
+      "lowest_included": 0.21294,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 18,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 19,
+      "n_selected": 19,
+      "collection_mean": 0.3120762105263158,
+      "lowest_included": 0.207733,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 19,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 20,
+      "n_selected": 20,
+      "collection_mean": 0.3065084,
+      "lowest_included": 0.20072,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 20,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 21,
+      "n_selected": 21,
+      "collection_mean": 0.30093728571428574,
+      "lowest_included": 0.189515,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 21,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 22,
+      "n_selected": 22,
+      "collection_mean": 0.29550045454545454,
+      "lowest_included": 0.181327,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 22,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 23,
+      "n_selected": 23,
+      "collection_mean": 0.29042991304347826,
+      "lowest_included": 0.178878,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 23,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 24,
+      "n_selected": 24,
+      "collection_mean": 0.28569795833333334,
+      "lowest_included": 0.176863,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 24,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 25,
+      "n_selected": 25,
+      "collection_mean": 0.28132728,
+      "lowest_included": 0.176431,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 25,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 26,
+      "n_selected": 26,
+      "collection_mean": 0.277155,
+      "lowest_included": 0.172848,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 26,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 27,
+      "n_selected": 27,
+      "collection_mean": 0.2727181851851852,
+      "lowest_included": 0.157361,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 27,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 28,
+      "n_selected": 28,
+      "collection_mean": 0.2681775714285714,
+      "lowest_included": 0.145581,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 28,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 29,
+      "n_selected": 29,
+      "collection_mean": 0.26392824137931037,
+      "lowest_included": 0.144947,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 29,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 30,
+      "n_selected": 30,
+      "collection_mean": 0.2597783,
+      "lowest_included": 0.13943,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 30,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 31,
+      "n_selected": 31,
+      "collection_mean": 0.2558400322580645,
+      "lowest_included": 0.137692,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 31,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 32,
+      "n_selected": 32,
+      "collection_mean": 0.25205096875,
+      "lowest_included": 0.13459,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 32,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 33,
+      "n_selected": 33,
+      "collection_mean": 0.24836518181818185,
+      "lowest_included": 0.13042,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 33,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 34,
+      "n_selected": 34,
+      "collection_mean": 0.24476450000000002,
+      "lowest_included": 0.125942,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 34,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 35,
+      "n_selected": 35,
+      "collection_mean": 0.2413281142857143,
+      "lowest_included": 0.124491,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 35,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 36,
+      "n_selected": 36,
+      "collection_mean": 0.23802108333333333,
+      "lowest_included": 0.122275,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 36,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 37,
+      "n_selected": 37,
+      "collection_mean": 0.23482940540540542,
+      "lowest_included": 0.119929,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 37,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 38,
+      "n_selected": 38,
+      "collection_mean": 0.23178065789473684,
+      "lowest_included": 0.118977,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 38,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 39,
+      "n_selected": 39,
+      "collection_mean": 0.22879438461538462,
+      "lowest_included": 0.115316,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 39,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 40,
+      "n_selected": 40,
+      "collection_mean": 0.22593524999999998,
+      "lowest_included": 0.114429,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 40,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 41,
+      "n_selected": 41,
+      "collection_mean": 0.22321258536585367,
+      "lowest_included": 0.114306,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 41,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 42,
+      "n_selected": 42,
+      "collection_mean": 0.22057235714285714,
+      "lowest_included": 0.112323,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 42,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 43,
+      "n_selected": 43,
+      "collection_mean": 0.21805239534883722,
+      "lowest_included": 0.112214,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 43,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 44,
+      "n_selected": 44,
+      "collection_mean": 0.2153541590909091,
+      "lowest_included": 0.09933,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 44,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 45,
+      "n_selected": 45,
+      "collection_mean": 0.21276426666666665,
+      "lowest_included": 0.098809,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 45,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 46,
+      "n_selected": 46,
+      "collection_mean": 0.21028302173913044,
+      "lowest_included": 0.098627,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 46,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 47,
+      "n_selected": 47,
+      "collection_mean": 0.2078998510638298,
+      "lowest_included": 0.098274,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 47,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 48,
+      "n_selected": 48,
+      "collection_mean": 0.20557127083333335,
+      "lowest_included": 0.096128,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 48,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 49,
+      "n_selected": 49,
+      "collection_mean": 0.20333091836734693,
+      "lowest_included": 0.095794,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 49,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    },
+    {
+      "set_size": 50,
+      "n_selected": 50,
+      "collection_mean": 0.20114182,
+      "lowest_included": 0.093876,
+      "highest_included": 0.544849,
+      "n_seq_clusters": 50,
+      "n_fold_clusters": null,
+      "n_formats": 3
+    }
+  ],
+  "trade": {
+    "steps": [
+      {
+        "from_size": 5,
+        "to_size": 6,
+        "delta_mean": -0.01851836666666673,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.01851836666666673,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 6,
+        "to_size": 7,
+        "delta_mean": -0.014083119047619053,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.014083119047619053,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 7,
+        "to_size": 8,
+        "delta_mean": -0.014213964285714253,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.014213964285714253,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 8,
+        "to_size": 9,
+        "delta_mean": -0.015247750000000004,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.015247750000000004,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 9,
+        "to_size": 10,
+        "delta_mean": -0.012380400000000014,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.012380400000000014,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 10,
+        "to_size": 11,
+        "delta_mean": -0.010578872727272703,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.010578872727272703,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 11,
+        "to_size": 12,
+        "delta_mean": -0.009577310606060596,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.009577310606060596,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 12,
+        "to_size": 13,
+        "delta_mean": -0.008237647435897444,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.008237647435897444,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 13,
+        "to_size": 14,
+        "delta_mean": -0.007638340659340659,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.007638340659340659,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 14,
+        "to_size": 15,
+        "delta_mean": -0.00723736190476193,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.00723736190476193,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 15,
+        "to_size": 16,
+        "delta_mean": -0.007072566666666669,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.007072566666666669,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 16,
+        "to_size": 17,
+        "delta_mean": -0.006754911764705884,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.006754911764705884,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 17,
+        "to_size": 18,
+        "delta_mean": -0.006172532679738552,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.006172532679738552,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 18,
+        "to_size": 19,
+        "delta_mean": -0.005796845029239772,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.005796845029239772,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 19,
+        "to_size": 20,
+        "delta_mean": -0.005567810526315775,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.005567810526315775,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 20,
+        "to_size": 21,
+        "delta_mean": -0.005571114285714274,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.005571114285714274,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 21,
+        "to_size": 22,
+        "delta_mean": -0.005436831168831202,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.005436831168831202,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 22,
+        "to_size": 23,
+        "delta_mean": -0.005070541501976278,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.005070541501976278,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 23,
+        "to_size": 24,
+        "delta_mean": -0.0047319547101449255,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0047319547101449255,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 24,
+        "to_size": 25,
+        "delta_mean": -0.004370678333333322,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.004370678333333322,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 25,
+        "to_size": 26,
+        "delta_mean": -0.004172280000000028,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.004172280000000028,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 26,
+        "to_size": 27,
+        "delta_mean": -0.004436814814814782,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.004436814814814782,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 27,
+        "to_size": 28,
+        "delta_mean": -0.004540613756613798,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.004540613756613798,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 28,
+        "to_size": 29,
+        "delta_mean": -0.004249330049261035,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.004249330049261035,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 29,
+        "to_size": 30,
+        "delta_mean": -0.004149941379310351,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.004149941379310351,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 30,
+        "to_size": 31,
+        "delta_mean": -0.003938267741935508,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.003938267741935508,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 31,
+        "to_size": 32,
+        "delta_mean": -0.0037890635080645163,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0037890635080645163,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 32,
+        "to_size": 33,
+        "delta_mean": -0.003685786931818147,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.003685786931818147,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 33,
+        "to_size": 34,
+        "delta_mean": -0.0036006818181818223,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0036006818181818223,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 34,
+        "to_size": 35,
+        "delta_mean": -0.003436385714285728,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.003436385714285728,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 35,
+        "to_size": 36,
+        "delta_mean": -0.0033070309523809682,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0033070309523809682,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 36,
+        "to_size": 37,
+        "delta_mean": -0.003191677927927905,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.003191677927927905,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 37,
+        "to_size": 38,
+        "delta_mean": -0.0030487475106685813,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0030487475106685813,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 38,
+        "to_size": 39,
+        "delta_mean": -0.0029862732793522195,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0029862732793522195,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 39,
+        "to_size": 40,
+        "delta_mean": -0.0028591346153846453,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0028591346153846453,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 40,
+        "to_size": 41,
+        "delta_mean": -0.0027226646341463046,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0027226646341463046,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 41,
+        "to_size": 42,
+        "delta_mean": -0.0026402282229965324,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0026402282229965324,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 42,
+        "to_size": 43,
+        "delta_mean": -0.0025199617940199204,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0025199617940199204,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 43,
+        "to_size": 44,
+        "delta_mean": -0.002698236257928116,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.002698236257928116,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 44,
+        "to_size": 45,
+        "delta_mean": -0.002589892424242457,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.002589892424242457,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 45,
+        "to_size": 46,
+        "delta_mean": -0.002481244927536208,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.002481244927536208,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 46,
+        "to_size": 47,
+        "delta_mean": -0.0023831706753006388,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.0023831706753006388,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 47,
+        "to_size": 48,
+        "delta_mean": -0.002328580230496452,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.002328580230496452,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 48,
+        "to_size": 49,
+        "delta_mean": -0.002240352465986417,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.002240352465986417,
+        "mean_per_fold_cluster": null
+      },
+      {
+        "from_size": 49,
+        "to_size": 50,
+        "delta_mean": -0.002189098367346931,
+        "delta_seq_clusters": 1,
+        "delta_fold_clusters": null,
+        "mean_per_seq_cluster": 0.002189098367346931,
+        "mean_per_fold_cluster": null
+      }
+    ],
+    "first_size": 5,
+    "last_size": 50,
+    "mean_given_up": 0.25444438,
+    "seq_clusters_gained": 45,
+    "fold_clusters_gained": null,
+    "mean_per_seq_cluster": 0.005654319555555556,
+    "mean_per_fold_cluster": null,
+    "ols_mean_per_seq_cluster": 0.004961497753157703,
+    "sizes_buying_no_cluster": [],
+    "mean_lost_on_those_sizes": 0.0,
+    "saturation_size": 50,
+    "fold_saturation_size": null
+  },
+  "recommendation": {
+    "rule": "the largest swept set size that clears BOTH upper bounds. The first is the confidence floor: every design in the set must score above it, because a design below the floor is not merely below the collection's own average -- it is below the project's own evidence gate for 'probably a real interface', so submitting it lowers the mean the organisers rank on while adding a cluster representative nobody should believe in. The second is diversity saturation: past the size at which cluster coverage stops rising, an extra design adds no diversity credit at all and only costs mean. Whichever bound bites first is the recommendation.",
+    "confidence_floor": 0.0795,
+    "confidence_floor_source": "pipeline/config.py FilterSpec.ipsae_min (refit on the EGFR ground-truth train half; see egfr_groundtruth/CASCADE_AUDIT.md)",
+    "decision_owner": "the operating point is a held decision above this module; pass the chosen value to submission/build_bundle.py --competition-cap with --set-size-reason",
+    "recommended_set_size": 50,
+    "reason": "every design in a set of 50 clears the 0.0795 confidence floor (lowest included 0.0939), collection mean 0.2011; the floor is never breached, and cluster coverage is still rising at the largest size swept",
+    "collection_mean_at_recommendation": 0.20114182,
+    "lowest_included_at_recommendation": 0.093876,
+    "seq_clusters_at_recommendation": 50,
+    "fold_clusters_at_recommendation": null,
+    "mean_optimal_size": 5,
+    "mean_at_mean_optimal_size": 0.45558620000000005,
+    "diversity_saturation_seq_clusters": 50,
+    "diversity_saturation_fold_clusters": null,
+    "mean_per_seq_cluster_over_swept_range": 0.005654319555555556,
+    "cost_of_filling_the_cap": {
+      "from_size": 50,
+      "to_size": 50,
+      "mean_given_up": 0.0,
+      "seq_clusters_gained": 0,
+      "fold_clusters_gained": null,
+      "mean_per_seq_cluster": null,
+      "mean_per_fold_cluster": null
+    }
+  }
+}

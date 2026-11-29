@@ -1,0 +1,2048 @@
+{
+  "population": {
+    "n_labelled": 378,
+    "n_binders": 53,
+    "n_train": 188,
+    "n_train_pos": 26,
+    "n_holdout": 190,
+    "n_holdout_pos": 27,
+    "split": "tune.stratified_split, seed 0 -- the same split stage_audit.py uses"
+  },
+  "shortlist": 20,
+  "floor_sweep_train": [
+    {
+      "floor": 0.0795,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 33,
+      "n_admitted_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 7,
+      "expected_from_pool": 2.765957446808511,
+      "expected_from_admitted": 9.090909090909092,
+      "n_selected_pos_strict": 9,
+      "enrichment_ratio": 2.5307692307692307,
+      "p_value": 0.009664317485852511,
+      "auroc_admitted": 0.45555555555555555,
+      "auroc_admitted_ci": null,
+      "n_clusters": 20,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          33
+        ],
+        [
+          "diversity_select",
+          33,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.1,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 30,
+      "n_admitted_pos": 13,
+      "n_selected": 20,
+      "n_selected_pos": 7,
+      "expected_from_pool": 2.765957446808511,
+      "expected_from_admitted": 8.666666666666666,
+      "n_selected_pos_strict": 9,
+      "enrichment_ratio": 2.5307692307692307,
+      "p_value": 0.009664317485852511,
+      "auroc_admitted": 0.497737556561086,
+      "auroc_admitted_ci": null,
+      "n_clusters": 20,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          30
+        ],
+        [
+          "diversity_select",
+          30,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.125,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 24,
+      "n_admitted_pos": 11,
+      "n_selected": 20,
+      "n_selected_pos": 8,
+      "expected_from_pool": 2.765957446808511,
+      "expected_from_admitted": 9.166666666666666,
+      "n_selected_pos_strict": 9,
+      "enrichment_ratio": 2.8923076923076922,
+      "p_value": 0.0018892334980366164,
+      "auroc_admitted": 0.4125874125874126,
+      "auroc_admitted_ci": null,
+      "n_clusters": 16,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          24
+        ],
+        [
+          "diversity_select",
+          24,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.15,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 20,
+      "n_admitted_pos": 9,
+      "n_selected": 20,
+      "n_selected_pos": 9,
+      "expected_from_pool": 2.765957446808511,
+      "expected_from_admitted": 9.0,
+      "n_selected_pos_strict": 9,
+      "enrichment_ratio": 3.2538461538461534,
+      "p_value": 0.00028886204387784496,
+      "auroc_admitted": 0.3838383838383838,
+      "auroc_admitted_ci": null,
+      "n_clusters": 14,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          20
+        ],
+        [
+          "diversity_select",
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.175,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 18,
+      "n_admitted_pos": 7,
+      "n_selected": 18,
+      "n_selected_pos": 7,
+      "expected_from_pool": 2.4893617021276597,
+      "expected_from_admitted": 7.0,
+      "n_selected_pos_strict": 7,
+      "enrichment_ratio": 2.8119658119658117,
+      "p_value": 0.004845265868211323,
+      "auroc_admitted": 0.4935064935064935,
+      "auroc_admitted_ci": null,
+      "n_clusters": 14,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          18
+        ],
+        [
+          "diversity_select",
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "floor": 0.2,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 17,
+      "n_admitted_pos": 6,
+      "n_selected": 17,
+      "n_selected_pos": 6,
+      "expected_from_pool": 2.351063829787234,
+      "expected_from_admitted": 6.0,
+      "n_selected_pos_strict": 6,
+      "enrichment_ratio": 2.552036199095023,
+      "p_value": 0.016732641792343197,
+      "auroc_admitted": 0.5757575757575758,
+      "auroc_admitted_ci": null,
+      "n_clusters": 14,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          17
+        ],
+        [
+          "diversity_select",
+          17,
+          17
+        ]
+      ]
+    },
+    {
+      "floor": 0.25,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 13,
+      "n_admitted_pos": 5,
+      "n_selected": 13,
+      "n_selected_pos": 5,
+      "expected_from_pool": 1.797872340425532,
+      "expected_from_admitted": 5.0,
+      "n_selected_pos_strict": 5,
+      "enrichment_ratio": 2.7810650887573964,
+      "p_value": 0.02034014308635171,
+      "auroc_admitted": 0.575,
+      "auroc_admitted_ci": null,
+      "n_clusters": 11,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          13
+        ],
+        [
+          "diversity_select",
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "floor": 0.3,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 11,
+      "n_admitted_pos": 5,
+      "n_selected": 11,
+      "n_selected_pos": 5,
+      "expected_from_pool": 1.5212765957446808,
+      "expected_from_admitted": 5.0,
+      "n_selected_pos_strict": 5,
+      "enrichment_ratio": 3.286713286713287,
+      "p_value": 0.008943263109967804,
+      "auroc_admitted": 0.43333333333333335,
+      "auroc_admitted_ci": null,
+      "n_clusters": 9,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          11
+        ],
+        [
+          "diversity_select",
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "floor": 0.35,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 9,
+      "n_admitted_pos": 4,
+      "n_selected": 9,
+      "n_selected_pos": 4,
+      "expected_from_pool": 1.2446808510638299,
+      "expected_from_admitted": 4.0,
+      "n_selected_pos_strict": 4,
+      "enrichment_ratio": 3.2136752136752134,
+      "p_value": 0.022609022686960474,
+      "auroc_admitted": 0.4,
+      "auroc_admitted_ci": null,
+      "n_clusters": 7,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          9
+        ],
+        [
+          "diversity_select",
+          9,
+          9
+        ]
+      ]
+    },
+    {
+      "floor": 0.4,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 8,
+      "n_admitted_pos": 4,
+      "n_selected": 8,
+      "n_selected_pos": 4,
+      "expected_from_pool": 1.1063829787234043,
+      "expected_from_admitted": 4.0,
+      "n_selected_pos_strict": 4,
+      "enrichment_ratio": 3.6153846153846154,
+      "p_value": 0.013887746565457841,
+      "auroc_admitted": 0.25,
+      "auroc_admitted_ci": null,
+      "n_clusters": 6,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          8
+        ],
+        [
+          "diversity_select",
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "floor": 0.45,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 7,
+      "n_admitted_pos": 3,
+      "n_selected": 7,
+      "n_selected_pos": 3,
+      "expected_from_pool": 0.9680851063829787,
+      "expected_from_admitted": 3.0,
+      "n_selected_pos_strict": 3,
+      "enrichment_ratio": 3.098901098901099,
+      "p_value": 0.056546162377155505,
+      "auroc_admitted": 0.3333333333333333,
+      "auroc_admitted_ci": null,
+      "n_clusters": 5,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          7
+        ],
+        [
+          "diversity_select",
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "floor": 0.5,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 6,
+      "n_admitted_pos": 3,
+      "n_selected": 6,
+      "n_selected_pos": 3,
+      "expected_from_pool": 0.8297872340425532,
+      "expected_from_admitted": 3.0,
+      "n_selected_pos_strict": 3,
+      "enrichment_ratio": 3.6153846153846154,
+      "p_value": 0.035602654433437755,
+      "auroc_admitted": 0.1111111111111111,
+      "auroc_admitted_ci": null,
+      "n_clusters": 4,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          6
+        ],
+        [
+          "diversity_select",
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "floor": 0.55,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 5,
+      "n_admitted_pos": 2,
+      "n_selected": 5,
+      "n_selected_pos": 2,
+      "expected_from_pool": 0.6914893617021277,
+      "expected_from_admitted": 2.0,
+      "n_selected_pos_strict": 2,
+      "enrichment_ratio": 2.8923076923076922,
+      "p_value": 0.14148372237112194,
+      "auroc_admitted": 0.16666666666666666,
+      "auroc_admitted_ci": null,
+      "n_clusters": 3,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          5
+        ],
+        [
+          "diversity_select",
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "floor": 0.61,
+      "n_pool": 188,
+      "n_pool_pos": 26,
+      "n_admitted": 3,
+      "n_admitted_pos": 1,
+      "n_selected": 3,
+      "n_selected_pos": 1,
+      "expected_from_pool": 0.4148936170212766,
+      "expected_from_admitted": 1.0,
+      "n_selected_pos_strict": 1,
+      "enrichment_ratio": 2.41025641025641,
+      "p_value": 0.3618122359694486,
+      "auroc_admitted": 0.0,
+      "auroc_admitted_ci": null,
+      "n_clusters": 3,
+      "funnel": [
+        [
+          "generated",
+          188,
+          188
+        ],
+        [
+          "spec_compliance",
+          188,
+          188
+        ],
+        [
+          "dedupe",
+          188,
+          188
+        ],
+        [
+          "sequence_qc",
+          188,
+          117
+        ],
+        [
+          "self_consistency",
+          117,
+          117
+        ],
+        [
+          "interface_confidence",
+          117,
+          73
+        ],
+        [
+          "ipsae_threshold",
+          73,
+          33
+        ],
+        [
+          "submission_floor",
+          33,
+          3
+        ],
+        [
+          "diversity_select",
+          3,
+          3
+        ]
+      ]
+    }
+  ],
+  "floor_sweep_holdout": [
+    {
+      "floor": 0.0795,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 37,
+      "n_admitted_pos": 15,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_from_pool": 2.8421052631578947,
+      "expected_from_admitted": 8.108108108108109,
+      "n_selected_pos_strict": 8,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_admitted": 0.4818181818181818,
+      "auroc_admitted_ci": null,
+      "n_clusters": 19,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          37
+        ],
+        [
+          "diversity_select",
+          37,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.1,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 34,
+      "n_admitted_pos": 14,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_from_pool": 2.8421052631578947,
+      "expected_from_admitted": 8.235294117647058,
+      "n_selected_pos_strict": 8,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_admitted": 0.46785714285714286,
+      "auroc_admitted_ci": null,
+      "n_clusters": 20,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          34
+        ],
+        [
+          "diversity_select",
+          34,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.125,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 29,
+      "n_admitted_pos": 12,
+      "n_selected": 20,
+      "n_selected_pos": 6,
+      "expected_from_pool": 2.8421052631578947,
+      "expected_from_admitted": 8.275862068965518,
+      "n_selected_pos_strict": 8,
+      "enrichment_ratio": 2.111111111111111,
+      "p_value": 0.0440548560528918,
+      "auroc_admitted": 0.45098039215686275,
+      "auroc_admitted_ci": null,
+      "n_clusters": 20,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          29
+        ],
+        [
+          "diversity_select",
+          29,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.15,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 27,
+      "n_admitted_pos": 12,
+      "n_selected": 20,
+      "n_selected_pos": 8,
+      "expected_from_pool": 2.8421052631578947,
+      "expected_from_admitted": 8.88888888888889,
+      "n_selected_pos_strict": 8,
+      "enrichment_ratio": 2.814814814814815,
+      "p_value": 0.002338404278768546,
+      "auroc_admitted": 0.37777777777777777,
+      "auroc_admitted_ci": null,
+      "n_clusters": 18,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          27
+        ],
+        [
+          "diversity_select",
+          27,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.175,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 27,
+      "n_admitted_pos": 12,
+      "n_selected": 20,
+      "n_selected_pos": 8,
+      "expected_from_pool": 2.8421052631578947,
+      "expected_from_admitted": 8.88888888888889,
+      "n_selected_pos_strict": 8,
+      "enrichment_ratio": 2.814814814814815,
+      "p_value": 0.002338404278768546,
+      "auroc_admitted": 0.37777777777777777,
+      "auroc_admitted_ci": null,
+      "n_clusters": 18,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          27
+        ],
+        [
+          "diversity_select",
+          27,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.2,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 24,
+      "n_admitted_pos": 10,
+      "n_selected": 20,
+      "n_selected_pos": 7,
+      "expected_from_pool": 2.8421052631578947,
+      "expected_from_admitted": 8.333333333333334,
+      "n_selected_pos_strict": 8,
+      "enrichment_ratio": 2.462962962962963,
+      "p_value": 0.011463878104358009,
+      "auroc_admitted": 0.4,
+      "auroc_admitted_ci": null,
+      "n_clusters": 17,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          24
+        ],
+        [
+          "diversity_select",
+          24,
+          20
+        ]
+      ]
+    },
+    {
+      "floor": 0.25,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 19,
+      "n_admitted_pos": 7,
+      "n_selected": 19,
+      "n_selected_pos": 7,
+      "expected_from_pool": 2.7,
+      "expected_from_admitted": 7.0,
+      "n_selected_pos_strict": 7,
+      "enrichment_ratio": 2.5925925925925926,
+      "p_value": 0.008269962265401696,
+      "auroc_admitted": 0.4642857142857143,
+      "auroc_admitted_ci": null,
+      "n_clusters": 15,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          19
+        ],
+        [
+          "diversity_select",
+          19,
+          19
+        ]
+      ]
+    },
+    {
+      "floor": 0.3,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 16,
+      "n_admitted_pos": 5,
+      "n_selected": 16,
+      "n_selected_pos": 5,
+      "expected_from_pool": 2.2736842105263158,
+      "expected_from_admitted": 5.0,
+      "n_selected_pos_strict": 5,
+      "enrichment_ratio": 2.199074074074074,
+      "p_value": 0.0568120246029428,
+      "auroc_admitted": 0.6181818181818182,
+      "auroc_admitted_ci": null,
+      "n_clusters": 14,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          16
+        ],
+        [
+          "diversity_select",
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "floor": 0.35,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 16,
+      "n_admitted_pos": 5,
+      "n_selected": 16,
+      "n_selected_pos": 5,
+      "expected_from_pool": 2.2736842105263158,
+      "expected_from_admitted": 5.0,
+      "n_selected_pos_strict": 5,
+      "enrichment_ratio": 2.199074074074074,
+      "p_value": 0.0568120246029428,
+      "auroc_admitted": 0.6181818181818182,
+      "auroc_admitted_ci": null,
+      "n_clusters": 14,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          16
+        ],
+        [
+          "diversity_select",
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "floor": 0.4,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 14,
+      "n_admitted_pos": 5,
+      "n_selected": 14,
+      "n_selected_pos": 5,
+      "expected_from_pool": 1.9894736842105263,
+      "expected_from_admitted": 5.0,
+      "n_selected_pos_strict": 5,
+      "enrichment_ratio": 2.5132275132275135,
+      "p_value": 0.03214246082521443,
+      "auroc_admitted": 0.5333333333333333,
+      "auroc_admitted_ci": null,
+      "n_clusters": 12,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          14
+        ],
+        [
+          "diversity_select",
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "floor": 0.45,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 11,
+      "n_admitted_pos": 4,
+      "n_selected": 11,
+      "n_selected_pos": 4,
+      "expected_from_pool": 1.563157894736842,
+      "expected_from_admitted": 4.0,
+      "n_selected_pos_strict": 4,
+      "enrichment_ratio": 2.558922558922559,
+      "p_value": 0.05316376424998795,
+      "auroc_admitted": 0.5357142857142857,
+      "auroc_admitted_ci": null,
+      "n_clusters": 9,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          11
+        ],
+        [
+          "diversity_select",
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "floor": 0.5,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 8,
+      "n_admitted_pos": 3,
+      "n_selected": 8,
+      "n_selected_pos": 3,
+      "expected_from_pool": 1.1368421052631579,
+      "expected_from_admitted": 3.0,
+      "n_selected_pos_strict": 3,
+      "enrichment_ratio": 2.638888888888889,
+      "p_value": 0.08806729855641122,
+      "auroc_admitted": 0.4666666666666667,
+      "auroc_admitted_ci": null,
+      "n_clusters": 6,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          8
+        ],
+        [
+          "diversity_select",
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "floor": 0.55,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 6,
+      "n_admitted_pos": 2,
+      "n_selected": 6,
+      "n_selected_pos": 2,
+      "expected_from_pool": 0.8526315789473684,
+      "expected_from_admitted": 2.0,
+      "n_selected_pos_strict": 2,
+      "enrichment_ratio": 2.345679012345679,
+      "p_value": 0.20329774440281845,
+      "auroc_admitted": 0.625,
+      "auroc_admitted_ci": null,
+      "n_clusters": 5,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          6
+        ],
+        [
+          "diversity_select",
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "floor": 0.61,
+      "n_pool": 190,
+      "n_pool_pos": 27,
+      "n_admitted": 5,
+      "n_admitted_pos": 2,
+      "n_selected": 5,
+      "n_selected_pos": 2,
+      "expected_from_pool": 0.7105263157894737,
+      "expected_from_admitted": 2.0,
+      "n_selected_pos_strict": 2,
+      "enrichment_ratio": 2.814814814814815,
+      "p_value": 0.14833656285513552,
+      "auroc_admitted": 0.5,
+      "auroc_admitted_ci": null,
+      "n_clusters": 4,
+      "funnel": [
+        [
+          "generated",
+          190,
+          190
+        ],
+        [
+          "spec_compliance",
+          190,
+          190
+        ],
+        [
+          "dedupe",
+          190,
+          190
+        ],
+        [
+          "sequence_qc",
+          190,
+          126
+        ],
+        [
+          "self_consistency",
+          126,
+          126
+        ],
+        [
+          "interface_confidence",
+          126,
+          72
+        ],
+        [
+          "ipsae_threshold",
+          72,
+          37
+        ],
+        [
+          "submission_floor",
+          37,
+          5
+        ],
+        [
+          "diversity_select",
+          5,
+          5
+        ]
+      ]
+    }
+  ],
+  "floor_chosen": 0.15,
+  "floor_choice_reason": "chosen on the train half: of the 4 floor(s) that still fill a 20-design shortlist there, 0.15 puts the most real binders on it (9 of 20, against 7 with no floor); ties would have gone to the lowest floor. The held-out half was not consulted.",
+  "floor_difference_uncertainty": {
+    "frac": 0.8,
+    "n_repeats": 200,
+    "n_usable": 200,
+    "mean_without": 6.345,
+    "mean_with": 8.635,
+    "mean_diff": 2.29,
+    "median_diff": 2.0,
+    "lo": 0.0,
+    "hi": 4.0,
+    "p_better": 0.965,
+    "p_same": 0.025,
+    "p_worse": 0.01
+  },
+  "pool_curve_holdout": [
+    {
+      "n_pool": 40,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 7.666666666666667,
+      "mean_survivors_pos": 3.3666666666666667,
+      "mean_selected": 7.666666666666667,
+      "mean_selected_pos": 3.3666666666666667,
+      "sd_selected_pos": 1.1396880664852505,
+      "mean_strict_pos": 3.3666666666666667,
+      "mean_blind_from_survivors": 3.3666666666666667,
+      "mean_expected_from_pool": 1.15,
+      "enrichment_ratio": 2.927536231884058,
+      "survivors_per_slot": 0.38333333333333336
+    },
+    {
+      "n_pool": 60,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 12.233333333333333,
+      "mean_survivors_pos": 5.033333333333333,
+      "mean_selected": 12.233333333333333,
+      "mean_selected_pos": 5.033333333333333,
+      "sd_selected_pos": 1.2378296418418095,
+      "mean_strict_pos": 5.033333333333333,
+      "mean_blind_from_survivors": 5.033333333333333,
+      "mean_expected_from_pool": 1.8350000000000002,
+      "enrichment_ratio": 2.7429609445958216,
+      "survivors_per_slot": 0.6116666666666666
+    },
+    {
+      "n_pool": 80,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 14.7,
+      "mean_survivors_pos": 5.833333333333333,
+      "mean_selected": 14.7,
+      "mean_selected_pos": 5.833333333333333,
+      "sd_selected_pos": 1.2801909579781015,
+      "mean_strict_pos": 5.833333333333333,
+      "mean_blind_from_survivors": 5.833333333333333,
+      "mean_expected_from_pool": 2.02125,
+      "enrichment_ratio": 2.8860028860028857,
+      "survivors_per_slot": 0.735
+    },
+    {
+      "n_pool": 100,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 19.216666666666665,
+      "mean_survivors_pos": 7.866666666666666,
+      "mean_selected": 18.45,
+      "mean_selected_pos": 7.5,
+      "sd_selected_pos": 1.1030261405182864,
+      "mean_strict_pos": 7.55,
+      "mean_blind_from_survivors": 7.574202367680629,
+      "mean_expected_from_pool": 2.5830000000000006,
+      "enrichment_ratio": 2.9036004645760736,
+      "survivors_per_slot": 0.9608333333333332
+    },
+    {
+      "n_pool": 120,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 23.366666666666667,
+      "mean_survivors_pos": 9.483333333333333,
+      "mean_selected": 19.816666666666666,
+      "mean_selected_pos": 7.5,
+      "sd_selected_pos": 1.1902380714238083,
+      "mean_strict_pos": 8.333333333333334,
+      "mean_blind_from_survivors": 8.063588156341781,
+      "mean_expected_from_pool": 2.8073611111111116,
+      "enrichment_ratio": 2.6715480136545784,
+      "survivors_per_slot": 1.1683333333333334
+    },
+    {
+      "n_pool": 140,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 27.433333333333334,
+      "mean_survivors_pos": 10.933333333333334,
+      "mean_selected": 20.0,
+      "mean_selected_pos": 6.6,
+      "sd_selected_pos": 1.2274635093014648,
+      "mean_strict_pos": 8.55,
+      "mean_blind_from_survivors": 7.98983209404265,
+      "mean_expected_from_pool": 2.857142857142857,
+      "enrichment_ratio": 2.3099999999999996,
+      "survivors_per_slot": 1.3716666666666666
+    },
+    {
+      "n_pool": 160,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 31.283333333333335,
+      "mean_survivors_pos": 12.866666666666667,
+      "mean_selected": 20.0,
+      "mean_selected_pos": 6.083333333333333,
+      "sd_selected_pos": 1.0048493529988571,
+      "mean_strict_pos": 8.433333333333334,
+      "mean_blind_from_survivors": 8.234978097962705,
+      "mean_expected_from_pool": 2.875,
+      "enrichment_ratio": 2.1159420289855073,
+      "survivors_per_slot": 1.5641666666666667
+    },
+    {
+      "n_pool": 190,
+      "n_repeats": 60,
+      "n_usable": 60,
+      "mean_survivors": 37.0,
+      "mean_survivors_pos": 15.0,
+      "mean_selected": 20.0,
+      "mean_selected_pos": 6.0,
+      "sd_selected_pos": 0.0,
+      "mean_strict_pos": 8.0,
+      "mean_blind_from_survivors": 8.10810810810811,
+      "mean_expected_from_pool": 2.8421052631578942,
+      "enrichment_ratio": 2.1111111111111116,
+      "survivors_per_slot": 1.85
+    }
+  ],
+  "attribution_holdout": {
+    "n_pool": 190,
+    "n_pool_pos": 27,
+    "n_survivors": 37,
+    "n_survivors_pos": 15,
+    "n_selected": 20,
+    "n_selected_pos": 6,
+    "rate_pool": 0.14210526315789473,
+    "rate_survivors": 0.40540540540540543,
+    "rate_selected": 0.3,
+    "lift_cascade": 2.852852852852853,
+    "lift_selection": 0.7399999999999999,
+    "removed_by_cascade": 153,
+    "removed_by_selection": 17,
+    "share_removed_cascade": 0.9,
+    "share_removed_selection": 0.1,
+    "blind_from_pool": 2.8421052631578947,
+    "blind_from_survivors": 8.108108108108109,
+    "n_selected_pos_strict": 8,
+    "auroc_survivors": 0.4818181818181818,
+    "auroc_survivors_ci": [
+      0.27575757575757576,
+      0.6727272727272727
+    ],
+    "auroc_pool": 0.6990456714383094,
+    "auroc_pool_ci": [
+      0.5927970915700977,
+      0.7966371279254715
+    ]
+  },
+  "attribution_holdout_at_chosen_floor": {
+    "n_pool": 190,
+    "n_pool_pos": 27,
+    "n_survivors": 27,
+    "n_survivors_pos": 12,
+    "n_selected": 20,
+    "n_selected_pos": 8,
+    "rate_pool": 0.14210526315789473,
+    "rate_survivors": 0.4444444444444444,
+    "rate_selected": 0.4,
+    "lift_cascade": 3.1275720164609053,
+    "lift_selection": 0.9000000000000001,
+    "removed_by_cascade": 163,
+    "removed_by_selection": 7,
+    "share_removed_cascade": 0.9588235294117647,
+    "share_removed_selection": 0.041176470588235294,
+    "blind_from_pool": 2.8421052631578947,
+    "blind_from_survivors": 8.88888888888889,
+    "n_selected_pos_strict": 8,
+    "auroc_survivors": 0.37777777777777777,
+    "auroc_survivors_ci": [
+      0.16666666666666666,
+      0.6055555555555555
+    ],
+    "auroc_pool": 0.6990456714383094,
+    "auroc_pool_ci": [
+      0.5927970915700977,
+      0.7966371279254715
+    ]
+  },
+  "campaign_narrowing": [
+    {
+      "label": "50 candidates (configured)",
+      "n_candidates": 50,
+      "survival_rate": 0.635,
+      "n_survivors": 32,
+      "shortlist": 20,
+      "removed_by_cascade": 18,
+      "removed_by_selection": 12,
+      "share_removed_cascade": 0.6,
+      "share_removed_selection": 0.4,
+      "survivors_per_slot": 1.6
+    },
+    {
+      "label": "200 candidates",
+      "n_candidates": 200,
+      "survival_rate": 0.635,
+      "n_survivors": 127,
+      "shortlist": 20,
+      "removed_by_cascade": 73,
+      "removed_by_selection": 107,
+      "share_removed_cascade": 0.40555555555555556,
+      "share_removed_selection": 0.5944444444444444,
+      "survivors_per_slot": 6.35
+    },
+    {
+      "label": "660 candidates",
+      "n_candidates": 660,
+      "survival_rate": 0.635,
+      "n_survivors": 419,
+      "shortlist": 20,
+      "removed_by_cascade": 241,
+      "removed_by_selection": 399,
+      "share_removed_cascade": 0.3765625,
+      "share_removed_selection": 0.6234375,
+      "survivors_per_slot": 20.95
+    }
+  ],
+  "shipped_default": {
+    "submission_score_floor": null,
+    "why": "Recommended at the train-chosen floor but shipped off: switching the default moves the benchmark's published held-out figure, which README.md and docs/ quote. See SELECTION_POWER.md section 1."
+  }
+}

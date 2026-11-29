@@ -1,0 +1,320 @@
+# ---------------------------------------------------------------------------
+# DEMO TARGET -- placeholder until the real campaign target is supplied.
+#
+# PD-L1 (CD274) IgV domain, the PD-1 binding face. Chosen because it is a real
+# therapeutic target with open structural data, it is small (115 aa) so a pilot
+# is cheap, and Mosaic ships this exact structure, so the upstream tools are
+# known to parse it.
+#
+# The hotspots below are NOT invented. They were computed from the PD-1/PD-L1
+# co-crystal 4ZQK (chain A = PD-L1, chain B = PD-1) by heavy-atom contact
+# count, via pipeline/find_epitope.py. Y123 alone makes 99 heavy-atom contacts
+# with PD-1. Mosaic's own PD-L1 example independently uses I54/Y56/Q66/M115,
+# all of which fall in the same computed epitope.
+#
+# TO SWAP IN YOUR OWN TARGET
+#   1. Drop the structure in targets/structures/
+#   2. Edit target.structure / target.chain below
+#   3. Replace `hotspots` with your residues
+#   4. Set `numbering` to match how you wrote them:
+#        author     - the numbers printed in the PDB/CIF file and in papers
+#        sequential - 1-based position counting observed residues from the
+#                     start of the chain
+#      Getting this wrong is the single most common silent failure. Run
+#        make validate TARGET=targets/<yours>.yaml
+#      and check the residue identities it prints back at you.
+# ---------------------------------------------------------------------------
+
+name: pdl1_demo
+description: >
+  Placeholder campaign against the PD-1 binding face of human PD-L1.
+  Demo data only; replace hotspots when the real target is confirmed.
+
+seed: 0
+
+target:
+  structure: targets/structures/pdl1.pdb
+  chain: A
+  numbering: author
+
+# PD-1 contact hotspots on PD-L1, author numbering (= Y56, R113, D122, Y123, K124).
+# Max pairwise CA-CA spread 10.9 A, which fits one binder interface.
+hotspots:
+  - 56
+  - 113
+  - 122
+  - 123
+  - 124
+
+# Residues to steer away from. Empty for the demo.
+avoid: []
+
+# ---------------------------------------------------------------------------
+# GENERATION BUDGET -- derived from one measurement, not chosen.
+#
+# THE ONE LINE, IF YOU READ NOTHING ELSE HERE:
+#
+#     At the measured 63.5% survival rate, a 20-design shortlist needs
+#     50 candidates and costs about $5.
+#
+# If the rate changes again, change `survival_rate` below and nothing else;
+# the total, both path shares and all three per-format counts re-derive.
+#
+# READ THE FLOOR WARNING BELOW BEFORE DISPATCHING AT THIS TOTAL. The
+# arithmetic is sound and the input is measured, but 50 is now small enough
+# that survival is no longer the constraint that should set campaign size.
+#
+# THE RETUNE LANDED, AND THIS LINE HAS NOW BEEN EDITED. The number below is
+# no longer the pilot's pre-retune 0.046. The post-audit cascade was re-run
+# over the pilot's own 219 already-scored candidates -- the same records, the
+# same `pipeline/selection.py`, no re-scoring and no GPU -- and 139 of the
+# 219 survive every filter: 139/219 = 0.6347, rounded to 0.635 below. The
+# cascade is the whole of it -- spec compliance, dedupe, sequence QC,
+# self-consistency, interface confidence, the ipSAE threshold.
+#
+# The two funnels, same 219 candidates, same code, filters as configured
+# before and after egfr_groundtruth/CASCADE_AUDIT.md:
+#
+#     stage                   before        after
+#     generated              219 -> 219   219 -> 219
+#     spec_compliance        219 -> 219   219 -> 219
+#     dedupe                 219 -> 219   219 -> 219
+#     sequence_qc            219 ->  90   219 -> 183
+#     self_consistency        90 ->  62   183 -> 149
+#     interface_confidence    62 ->  62   149 -> 148
+#     ipsae_threshold         62 ->  10   148 -> 139
+#     survival rate            10/219       139/219
+#                              = 0.0457     = 0.6347
+#
+# The `before` column reproduces the pilot's recorded funnel exactly
+# (submission/PILOT_SHORTLIST.md), which is what makes the `after` column
+# comparable: one code path, one input, one changed filter spec.
+#
+# THE ARITHMETIC, so the total is checkable by hand:
+#
+#     required = ceil(shortlist x headroom / survival_rate)
+#              = ceil(20 x 1.5 / 0.635)
+#              = 48 candidates
+#     total    = 50           (48 rounded up to the next multiple of the
+#                              path weights' sum, 9 + 1 = 10, so every share
+#                              below is an exact integer)
+#     expected survivors at 0.635 = 31.8
+#
+# WHY HEADROOM IS 1.5 AND NOT 1.0. The survivor count is a binomial draw, not
+# a quotient. At the bare expectation -- 20 / 0.635 = 32 candidates -- the
+# standard deviation is sqrt(32 x 0.635 x 0.365) = 2.7 survivors and the
+# expectation is 20.3, so about half of all runs would finish UNDER the
+# 20-design cap. 1.5 raises the expectation to 31.8 with a standard deviation
+# of 3.4, which puts 20 about three and a half standard deviations below it.
+#
+# NOT YET EXECUTED AT THIS SIZE, but for once the gap runs the safe way: the
+# pilot ran 219 candidates, more than four times this budget, so the sharded
+# detached dispatch is proven well above 50 rather than below it. What has
+# never been executed is a campaign SIZED by this rate.
+#
+# THE FLOOR WARNING: SURVIVAL IS NO LONGER THE BINDING CONSTRAINT. At 4.6%
+# the comment above was true -- survival alone set the size. At 63.5% it is
+# not, and two independent considerations now argue for a floor above 50,
+# neither of which this block's arithmetic expresses:
+#
+#   1. FOLD SUPPLY. The shortlist is scored on diversity, and diversity comes
+#      from the size of the pool selection draws on. The pilot's own set-size
+#      curve over 219 candidates found 22 fold clusters in the pool and the
+#      top 20 by score collapsing to ONE fold (docs/EXPLAINER.md §3.8,
+#      pilot measurement). Cutting the pool to 50 cuts the fold supply roughly
+#      with it, and nothing in `required` knows that.
+#   2. THE ORGANISERS' OWN GUIDANCE is "a few hundred". 660 sat inside that
+#      band; 50 sits well below it.
+#
+# So: the number below is the honest measurement and the total is its honest
+# consequence. Whether to hold a floor above it -- and at what value -- is a
+# campaign decision this file does not make, and it should be made before any
+# real-target dispatch. Raising `shortlist` or `headroom` to manufacture a
+# bigger total would be tuning the inputs to reach a wanted answer; if a
+# floor is wanted, it belongs somewhere that says it is a floor.
+#
+# Re-read the new total with:
+#
+#     .venv/bin/python -c "import sys; sys.path.insert(0,'pipeline'); \
+#       import config; print(config.load_config('targets/pdl1.yaml').budget.explain())"
+#
+# `shortlist` IS NOT THE SUBMITTED-SET SIZE. It is a generation-sizing input:
+# how many surviving designs this budget is meant to produce, which is what
+# the arithmetic above solves for. It used to be the competition's per-target
+# cap of 20, and equal to submission/build_bundle.py's own default, because
+# the previous round capped a submission at 20 per target. The current round
+# states no cap and that default is now 50
+# (`DEFAULT_SUBMITTED_SET_SIZE`), so the two numbers have come apart and this
+# one has NOT been raised to follow: raising it raises `total` and therefore
+# real GPU spend, which is a campaign decision about money rather than one
+# the submission format should make by implication.
+#
+# It is also NOT `n_final` below: n_final sizes the ranked CSV this pipeline
+# writes, and the submitted set is cut out of that by
+# `build_bundle.py --competition-cap`.
+#
+# NOT BoltzGen's own 10,000-60,000 production recommendation: that is tuned
+# for a different objective than a 20-design submission judged on quality and
+# diversity, and the organisers' own guidance says a few hundred. 660 was in
+# that band; 50 is below it, which is the second half of the floor warning
+# above -- the measurement put the number there, and the measurement is not
+# the only thing that should set it.
+#
+# WHAT THIS COSTS. At the pilot's measured $0.102 per candidate (7.5c
+# generation + 2.7c scoring, $22.29 / 219), 50 candidates is about $5. The
+# correction took the projected campaign cost from about $67 to about $5.
+# ---------------------------------------------------------------------------
+budget:
+  survival_rate: 0.635       # MEASURED: 139 survivors / 219 candidates --
+                             # the pilot's own scored candidates re-run
+                             # through the post-audit cascade (139/219 =
+                             # 0.6347). Supersedes the pre-audit 0.046
+                             # (10/219). The one line to edit when the
+                             # cascade changes again.
+  shortlist: 20              # survivors this budget generates for -- NOT the
+                             # submitted-set size (now 50, and no longer a
+                             # cap); see the note above before changing it
+  headroom: 1.5              # see the binomial argument above
+
+  # HOW THE BUDGET SPLITS ACROSS THE TWO GENERATION PATHS. 9:1, and the shape
+  # is deliberate: the wide path goes wide, the deep path goes deep.
+  #
+  #   boltzgen   45 candidates -- THE WIDE PATH. Each design is an
+  #     independent one-shot draw (diffusion -> inverse folding), so breadth
+  #     here is what actually covers the space, and the designs are mutually
+  #     independent so the stage shards perfectly across GPUs: going wide
+  #     costs dollars roughly linearly but wall-clock barely at all.
+  #
+  #   mosaic      5 candidates -- THE DEEP PATH, and narrow on purpose, for
+  #     three reasons rather than because 5 is what was left over.
+  #       1. Its proposer IS BoltzGen (docs/JUSTIFICATION.md section 4), so
+  #          extra Mosaic breadth is correlated with the wide path's and buys
+  #          far less new coverage than the same spend on the wide path.
+  #       2. One refinement start is a gradient loop through Boltz-2, an order
+  #          of magnitude more GPU-seconds than one BoltzGen draw. Breadth is
+  #          the most expensive thing to buy here and quality the cheapest.
+  #       3. Depth is its actual edge: it optimises the differentiable ipSAE
+  #          term directly, which is the metric the 0.61 ship/no-ship
+  #          threshold is defined on. A few starts pushed hard beat many
+  #          pushed lightly.
+  #     At STARTS_PER_SHARD = 4 that is 2 shards, well inside one pass of
+  #     the same 10-GPU dispatch window the wide path uses.
+  #
+  # To re-shape the split, change these weights -- they are read as integer
+  # proportions, so 9:1 means "nine wide for every one deep".
+  paths:
+    boltzgen: 9
+    mosaic: 1
+
+# Formats to generate, and each one's share of the WIDE path's 45 candidates.
+# The 5:2:2 proportion is the one this repository already reasoned about and
+# the pilot ran on; it is kept rather than re-derived. Three formats rather
+# than one is what lets `diversity.min_formats` guarantee the submitted set is
+# not all one architecture.
+#
+#   miniprotein  5/9 of 45 = 25
+#   peptide      2/9 of 45 = 10
+#   nanobody     2/9 of 45 = 10
+#
+# Every one of those 45 designs is kept as a candidate -- specgen sets
+# BoltzGen's own `--budget` (its ranked-set cut) to the format's design count,
+# so nothing paid for is discarded before the cascade sees it. The
+# cross-format cut belongs to pipeline/selection.py, on the full pool.
+binders:
+  - format: miniprotein      # BoltzGen protocol: protein-anything
+    length_min: 55
+    length_max: 85
+    weight: 5
+
+  - format: peptide          # BoltzGen protocol: peptide-anything
+    length_min: 14
+    length_max: 28
+    weight: 2
+
+  - format: nanobody         # BoltzGen protocol: nanobody-anything (CDR redesign)
+    length_min: 115
+    length_max: 130
+    weight: 2
+
+# Filter cascade. Written out explicitly, not inherited: every value is a
+# measured decision from egfr_groundtruth/CASCADE_AUDIT.md (378 designs with
+# real laboratory binding outcomes, 400 with real expression outcomes).
+# Refitted thresholds were fitted on that benchmark's train half and quoted
+# from its held-out half. Same values as targets/campaign.yaml -- see that
+# file for the per-line reasoning.
+# ipsae_min is min(binder->target, target->binder) -- see pipeline/ipsae_parse.py
+# for why that is not what ipsae.py prints.
+filters:
+  ipsae_min: 0.0795          # refit on train; published 0.61 admitted 5 of 190
+  iptm: 0.50                 # unchanged; the 0.668 train fit is redundant with ipsae_min
+  plddt_binder: 0.80
+  pae_interaction: 10.0      # unaudited: not recorded by the benchmark's scorer
+  scrmsd: 2.0                # unaudited for the same reason
+  require_even_cysteines: true   # all 53 real binders have an even C count
+  forbid_cysteine: false     # removed 75.5% of real binders (1.39x, p=0.002)
+  max_cysteines: null        # a cap buys nothing; at 4 it costs 58.5% of binders
+  max_hydrophobic_run: 5     # earns its place: 29.8% -> 40.5% survivor binder rate
+  instability_index: null    # deleted: 1.53x on binding, and no signal on expression
+  gravy: 0.4                 # kept, but near-inert here; do not claim it works
+
+# Diversity is explicitly scored by the evaluation rubric, and ranking purely
+# by score collapses onto one sequence family. Cluster first, then take the
+# best member of each cluster.
+#
+# structural_identity / max_per_fold_cluster add a second, structural pass on
+# top of the sequence clustering above: two designs in different sequence
+# clusters whose predicted structures score >= structural_identity (TM-score;
+# 0.50 is the standard same-fold cutoff, Zhang & Skolnick 2005) are treated
+# as one fold group. This needs the optional `tmtools` package and a
+# predicted structure per design -- no campaign has produced real structures
+# yet, so right now this always falls back to sequence identity alone, and
+# says so plainly in the report.
+diversity:
+  cluster_identity: 0.60
+  max_per_cluster: 2
+  min_formats: 2
+  structural_identity: 0.50
+  max_per_fold_cluster: 2
+
+# How the scoring stage invokes Boltz-2 and ipsae.py.
+#
+# These match the competition organisers' own published scoring pipeline
+# (adaptyvbio/nipah_ipsae_pipeline, Boltz-IPSAE.ipynb). They rank entrants on
+# this score, so a divergence here makes our absolute numbers incomparable to
+# a competitor running their notebook. All three values below were chosen
+# from measurements on the same 28 real scored designs, not from reasoning;
+# the numbers and the commands that produced them are in
+# docs/TOOL_FACTS.md section 1.
+#
+# pae_cutoff   ipsae.py argv[3]. Their notebook's calculate_ipsae() defaults
+#              to 15.0 and its call site passes nothing; this repository used
+#              to hard-code 10. MEASURED 10 -> 15: never lowers a score
+#              (4/28 rose, 0 fell, 24 bit-identical), median shift +0.000000,
+#              mean +0.004307, and it moves one of 378 ranked pairs. The four
+#              that moved all sit below ipSAE 0.09 -- designs with no real
+#              interface. Matching them is therefore free.
+# dist_cutoff  ipsae.py argv[4]. MEASURED inert for ipSAE: 28/28 designs
+#              bit-identical at 10 vs 15. It reaches only the dist1/dist2
+#              residue counters and the output filename. Set to 15 so the
+#              whole invocation is identical to theirs.
+# target_msa   An a3m for the target chain; omit for single-sequence mode.
+#              Theirs supplies a precomputed alignment for the target and
+#              none for the binder. This is the big one: MEASURED median
+#              ipsae_min 0.429 -> 0.791 (median shift +0.290, 23/28 up), and
+#              it reorders 142 of 378 ranked pairs. Scoring without it ran
+#              roughly 0.29 below what a competitor computes for the same
+#              design -- in the quantity they average over a collection to
+#              rank it. It is adopted for
+#              COMPARABILITY, not accuracy: scored both ways, the PD-L1
+#              positive control's margin between the real binder and five
+#              shuffles of it is unchanged (-0.066 either way), because the
+#              shuffles rise with it. Regenerate with:
+#                modal run modal/app_score_tools.py::fetch_msa --config <this>
+#              which asks the ColabFold MMseqs2 server, the same route
+#              Boltz's own --use_msa_server takes.
+scoring:
+  pae_cutoff: 15
+  dist_cutoff: 15
+  target_msa: targets/msa/pdl1_demo.a3m
+
+n_final: 50

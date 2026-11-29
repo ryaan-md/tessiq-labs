@@ -1,6 +1,6 @@
 /* Orchestrator: load the committed snapshot, then hand it to each panel.
  *
- * The only network traffic is same-origin fetches of web/data/ (plus the two
+ * The only network traffic is same-origin fetches of data/ (plus the two
  * pinned CDN assets the page declares: NGL and its two typefaces). Nothing is
  * computed on a GPU, nothing is posted anywhere, and no credential exists to
  * be spent.

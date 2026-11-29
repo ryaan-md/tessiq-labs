@@ -1,0 +1,188 @@
+{
+  "campaign": "gc_5ljy",
+  "site": "No reference complex was supplied to this computation, so contact-based evidence for why these particular residues were picked over others is not available here -- the hotspots are taken as given in the campaign config. Supply --reference-complex/--partner-chain to pipeline/rationale.py (or pass an EpitopeSuggestion to build_site_rationale) to compute contact evidence. The hotspots this argument covers: D67, H69, A70, K147, I149, G195, E289.\n\nPhysical bindability: nothing measured here rules it out -- hotspots span 14.8 A CA-CA, within the 15 A single-interface limit.\n\nThe surface reads as **flat** (mean same-chain CA count within 12 A of the hotspots (excluding +/-3 sequence neighbors) is 20.0: crowding percentile 50 out of this chain's own 374 residues; hotspot-footprint PCA eigenvalues (A^2): 24.2, 11.5, 1.1; elongation lambda1/lambda2 = 2.09; planarity lambda2/lambda3 = 10.84; crowding was inconclusive; planarity 10.84 >= 4.0 -> footprint lies close to one plane -> flat (tie-break)), total exposed area ~477 A^2 across the hotspots. Shape is a coarse geometric proxy computed only from this one chain (same-chain CA crowding percentile, plus PCA elongation/planarity of the hotspot footprint), not a cavity-detection algorithm such as fpocket or CASTp, and it does not model the binder side at all. Treat the label as a hint and check the numbers above, not as a verdict.\n\nWhat was rejected and why: not evaluated here -- no reference complex was supplied to this computation, so there is no candidate pool to report rejections from.",
+  "format": "Recommended: the site reads as a comparatively flat/convex patch (geometry.shape_basis); a miniprotein's larger rigid interface has more surface to match an extended, open face than a peptide or a loop-based format.\n\nCase against the formats not recommended -- **nanobody**: Not favored: CDR loops are shaped for curvature, not an extended flat interface.; **peptide**: Not favored: a peptide buries comparatively little area, which suits a groove more than an extended flat face.; **scfv**: Not recommended: unsupported by this pipeline's generators regardless of site geometry (see tooling_note)..\n\nPractical differences between the formats, independent of this site's geometry -- **miniprotein**: General property, not measured for this target: a designed miniprotein is a single rigid fold that typically expresses well in bacteria and is comparatively stable, but its larger, flatter interface conforms less readily to a surface with real curvature than a loop-based format. **nanobody**: General property, not measured for this target: a nanobody is a validated antibody format with mature production pipelines, but it is a bigger, disulfide-bonded molecule to express and purify than a peptide or miniprotein, and CDR redesign on a fixed framework is more constrained than de novo backbone design. **peptide**: General property, not measured for this target: a short linear (or cyclic) peptide is usually made by chemical synthesis rather than expression, so manufacturability is rarely the bottleneck, but an unscaffolded peptide is often floppy and more sensitive to protease degradation than a folded protein. **scfv**: General property, not measured for this target: an scFv folds two chemically fused domains (VH-linker-VL) and is historically more prone to aggregation and linker-dependent misfolding than a single-domain format, on top of the tooling gap below.\n\nMeasured total exposed area of the hotspot set: 477 A^2 (sum of absolute SASA, derived from validate_target's relative SASA). For reference, a typical protein-protein interface buries roughly several hundred to ~1500 A^2 -- general domain knowledge, not something this pipeline measured for this target.\n\nThe configured formats ['miniprotein', 'nanobody', 'peptide'] already include every geometry-favored format ['miniprotein'].",
+  "site_evidence": {
+    "basis": "not_measured",
+    "basis_detail": "No reference complex was supplied to this computation, so contact-based evidence for why these particular residues were picked over others is not available here -- the hotspots are taken as given in the campaign config. Supply --reference-complex/--partner-chain to pipeline/rationale.py (or pass an EpitopeSuggestion to build_site_rationale) to compute contact evidence.",
+    "candidates_evaluated": false,
+    "hotspots": [
+      {
+        "given": 67,
+        "author": 67,
+        "aa": "D",
+        "label": "D67",
+        "rsa": 0.274,
+        "exposure": "exposed",
+        "sasa_A2": 52.9,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      },
+      {
+        "given": 69,
+        "author": 69,
+        "aa": "H",
+        "label": "H69",
+        "rsa": 0.443,
+        "exposure": "exposed",
+        "sasa_A2": 99.2,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      },
+      {
+        "given": 70,
+        "author": 70,
+        "aa": "A",
+        "label": "A70",
+        "rsa": 0.341,
+        "exposure": "exposed",
+        "sasa_A2": 44.0,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      },
+      {
+        "given": 147,
+        "author": 147,
+        "aa": "K",
+        "label": "K147",
+        "rsa": 0.285,
+        "exposure": "exposed",
+        "sasa_A2": 67.3,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      },
+      {
+        "given": 149,
+        "author": 149,
+        "aa": "I",
+        "label": "I149",
+        "rsa": 0.437,
+        "exposure": "exposed",
+        "sasa_A2": 86.1,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      },
+      {
+        "given": 195,
+        "author": 195,
+        "aa": "G",
+        "label": "G195",
+        "rsa": 0.258,
+        "exposure": "exposed",
+        "sasa_A2": 26.8,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      },
+      {
+        "given": 289,
+        "author": 289,
+        "aa": "E",
+        "label": "E289",
+        "rsa": 0.45,
+        "exposure": "exposed",
+        "sasa_A2": 100.4,
+        "n_contacts": null,
+        "min_contact_dist_A": null
+      }
+    ],
+    "rejected_candidates": [],
+    "geometry": {
+      "n_hotspots": 7,
+      "max_pairwise_ca_A": 14.85,
+      "spread_limit_A": 15.0,
+      "within_spread_limit": true,
+      "total_exposed_area_A2": 476.7,
+      "mean_rsa": 0.355,
+      "crowding_percentile": 50.3,
+      "elongation_ratio": 2.09,
+      "planarity_ratio": 10.84,
+      "shape": "flat",
+      "shape_basis": [
+        "mean same-chain CA count within 12 A of the hotspots (excluding +/-3 sequence neighbors) is 20.0: crowding percentile 50 out of this chain's own 374 residues",
+        "hotspot-footprint PCA eigenvalues (A^2): 24.2, 11.5, 1.1; elongation lambda1/lambda2 = 2.09",
+        "planarity lambda2/lambda3 = 10.84",
+        "crowding was inconclusive; planarity 10.84 >= 4.0 -> footprint lies close to one plane -> flat (tie-break)"
+      ],
+      "caveats": [
+        "Shape is a coarse geometric proxy computed only from this one chain (same-chain CA crowding percentile, plus PCA elongation/planarity of the hotspot footprint), not a cavity-detection algorithm such as fpocket or CASTp, and it does not model the binder side at all. Treat the label as a hint and check the numbers above, not as a verdict."
+      ]
+    },
+    "bindable": true,
+    "bindability_notes": [
+      "hotspots span 14.8 A CA-CA, within the 15 A single-interface limit."
+    ]
+  },
+  "format_evidence": {
+    "recommended": [
+      "miniprotein"
+    ],
+    "configured": [
+      "miniprotein",
+      "nanobody",
+      "peptide"
+    ],
+    "agrees_with_config": true,
+    "assessments": [
+      {
+        "format": "miniprotein",
+        "configured": true,
+        "n_designs_configured": 330,
+        "tooling_supported": true,
+        "tooling_note": null,
+        "recommended": true,
+        "reasons": [
+          "Recommended: the site reads as a comparatively flat/convex patch (geometry.shape_basis); a miniprotein's larger rigid interface has more surface to match an extended, open face than a peptide or a loop-based format."
+        ],
+        "general_properties": [
+          "General property, not measured for this target: a designed miniprotein is a single rigid fold that typically expresses well in bacteria and is comparatively stable, but its larger, flatter interface conforms less readily to a surface with real curvature than a loop-based format."
+        ]
+      },
+      {
+        "format": "nanobody",
+        "configured": true,
+        "n_designs_configured": 132,
+        "tooling_supported": true,
+        "tooling_note": null,
+        "recommended": false,
+        "reasons": [
+          "Not favored: CDR loops are shaped for curvature, not an extended flat interface."
+        ],
+        "general_properties": [
+          "General property, not measured for this target: a nanobody is a validated antibody format with mature production pipelines, but it is a bigger, disulfide-bonded molecule to express and purify than a peptide or miniprotein, and CDR redesign on a fixed framework is more constrained than de novo backbone design."
+        ]
+      },
+      {
+        "format": "peptide",
+        "configured": true,
+        "n_designs_configured": 132,
+        "tooling_supported": true,
+        "tooling_note": null,
+        "recommended": false,
+        "reasons": [
+          "Not favored: a peptide buries comparatively little area, which suits a groove more than an extended flat face."
+        ],
+        "general_properties": [
+          "General property, not measured for this target: a short linear (or cyclic) peptide is usually made by chemical synthesis rather than expression, so manufacturability is rarely the bottleneck, but an unscaffolded peptide is often floppy and more sensitive to protease degradation than a folded protein."
+        ]
+      },
+      {
+        "format": "scfv",
+        "configured": false,
+        "n_designs_configured": 0,
+        "tooling_supported": false,
+        "tooling_note": "binder format 'scfv' cannot be generated: neither BoltzGen nor Mosaic supports scFv (docs/TOOL_FACTS.md section 2 -- zero hits repo-wide in either tool; BoltzGen's 6 protocols are protein-anything, peptide-anything, protein-small_molecule, nanobody-anything, antibody-anything, protein-redesign). It would have to be a fuse:d VH-linker-VL construct with no validated precedent, so this pipeline does not claim it. Use 'nanobody' for a single-domain antibody, or drop the format from the config.",
+        "recommended": false,
+        "reasons": [
+          "Not recommended: unsupported by this pipeline's generators regardless of site geometry (see tooling_note)."
+        ],
+        "general_properties": [
+          "General property, not measured for this target: an scFv folds two chemically fused domains (VH-linker-VL) and is historically more prone to aggregation and linker-dependent misfolding than a single-domain format, on top of the tooling gap below."
+        ]
+      }
+    ],
+    "notes": [
+      "Measured total exposed area of the hotspot set: 477 A^2 (sum of absolute SASA, derived from validate_target's relative SASA). For reference, a typical protein-protein interface buries roughly several hundred to ~1500 A^2 -- general domain knowledge, not something this pipeline measured for this target.",
+      "The configured formats ['miniprotein', 'nanobody', 'peptide'] already include every geometry-favored format ['miniprotein']."
+    ]
+  }
+}

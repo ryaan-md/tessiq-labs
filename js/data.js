@@ -2,7 +2,7 @@
  * be derived from it.
  *
  * The one rule this file enforces: no figure shown on the page is invented
- * here. Every number either comes straight out of `web/data/` or is arithmetic
+ * here. Every number either comes straight out of `data/` or is arithmetic
  * over those numbers (a count, a sum, a per-position comparison of two
  * committed sequences). Where a value is absent it stays absent, and the panel
  * that wanted it says so.

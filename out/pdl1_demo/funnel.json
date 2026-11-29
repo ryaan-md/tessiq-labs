@@ -1,0 +1,134 @@
+{
+  "funnel": [
+    {
+      "name": "generated",
+      "rationale": "designs produced by both generators",
+      "n_in": 8,
+      "n_out": 8,
+      "n_dropped": 0
+    },
+    {
+      "name": "spec_compliance",
+      "rationale": "single chain, <=250 aa, 20 standard residues",
+      "n_in": 8,
+      "n_out": 8,
+      "n_dropped": 0
+    },
+    {
+      "name": "dedupe",
+      "rationale": "exact duplicate sequences removed",
+      "n_in": 8,
+      "n_out": 8,
+      "n_dropped": 0
+    },
+    {
+      "name": "sequence_qc",
+      "rationale": "even cysteine count, hydrophobic run <= 5, GRAVY < 0.4, liability motifs",
+      "n_in": 8,
+      "n_out": 4,
+      "n_dropped": 4
+    },
+    {
+      "name": "self_consistency",
+      "rationale": "refold backbone RMSD < 2.0 A",
+      "n_in": 4,
+      "n_out": 4,
+      "n_dropped": 0
+    },
+    {
+      "name": "interface_confidence",
+      "rationale": "ipTM > 0.5, interface PAE < 10.0 A",
+      "n_in": 4,
+      "n_out": 2,
+      "n_dropped": 2
+    },
+    {
+      "name": "ipsae_threshold",
+      "rationale": "refold ipSAE_min > 0.0795 (refit on the EGFR ground-truth train half; see egfr_groundtruth/CASCADE_AUDIT.md)",
+      "n_in": 2,
+      "n_out": 2,
+      "n_dropped": 0
+    },
+    {
+      "name": "diversity_select",
+      "rationale": "cluster at 60% identity, <=2 per cluster, top 50",
+      "n_in": 2,
+      "n_out": 2,
+      "n_dropped": 0
+    }
+  ],
+  "diversity_final": {
+    "n_sequences": 2,
+    "n_clusters": 2,
+    "largest_cluster": 1,
+    "mean_pairwise_identity": 0.05405405405405406,
+    "median_pairwise_identity": 0.05405405405405406,
+    "max_pairwise_identity": 0.05405405405405406,
+    "identity_histogram": {
+      "0.0-0.1": 1,
+      "0.1-0.2": 0,
+      "0.2-0.3": 0,
+      "0.3-0.4": 0,
+      "0.4-0.5": 0,
+      "0.5-0.6": 0,
+      "0.6-0.7": 0,
+      "0.7-0.8": 0,
+      "0.8-0.9": 0,
+      "0.9-1.0": 0
+    },
+    "per_format_counts": {
+      "miniprotein": 1,
+      "nanobody": 1
+    },
+    "length_range": [
+      74,
+      125
+    ],
+    "structural_computed": false,
+    "structural_reason": "tmtools is not installed (No module named 'tmtools'); install it (`pip install tmtools`) to enable structural diversity, or ignore this -- selection and reporting fall back to sequence identity alone.",
+    "n_structures": 0,
+    "n_fold_clusters": null,
+    "largest_fold_cluster": null
+  },
+  "diversity_before": {
+    "n_sequences": 2,
+    "n_clusters": 2,
+    "largest_cluster": 1,
+    "mean_pairwise_identity": 0.05405405405405406,
+    "median_pairwise_identity": 0.05405405405405406,
+    "max_pairwise_identity": 0.05405405405405406,
+    "identity_histogram": {
+      "0.0-0.1": 1,
+      "0.1-0.2": 0,
+      "0.2-0.3": 0,
+      "0.3-0.4": 0,
+      "0.4-0.5": 0,
+      "0.5-0.6": 0,
+      "0.6-0.7": 0,
+      "0.7-0.8": 0,
+      "0.8-0.9": 0,
+      "0.9-1.0": 0
+    },
+    "per_format_counts": {
+      "miniprotein": 1,
+      "nanobody": 1
+    },
+    "length_range": [
+      74,
+      125
+    ],
+    "structural_computed": false,
+    "structural_reason": "tmtools is not installed (No module named 'tmtools'); install it (`pip install tmtools`) to enable structural diversity, or ignore this -- selection and reporting fall back to sequence identity alone.",
+    "n_structures": 0,
+    "n_fold_clusters": null,
+    "largest_fold_cluster": null
+  },
+  "n_selected": 2,
+  "diversity_spec": {
+    "cluster_identity": 0.6,
+    "max_per_cluster": 2,
+    "min_formats": 2,
+    "structural_identity": 0.5,
+    "max_per_fold_cluster": 2
+  }
+}

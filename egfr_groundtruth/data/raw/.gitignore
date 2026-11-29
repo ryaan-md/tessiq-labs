@@ -1,0 +1,4 @@
+# Fetched only to recover and cross-validate the EGFR target sequence
+# (see ../PROVENANCE.md); 1.1 MB of mostly-unrelated DE-STRESS columns, not
+# otherwise used. Re-fetch with fetch_dataset.py if you need to re-verify.
+destress_binder_with_egfr.csv

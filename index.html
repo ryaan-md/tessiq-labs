@@ -78,9 +78,6 @@
       <a href="#results"><span class="nav-num">05</span> Shortlist</a>
       <a href="#validation"><span class="nav-num">06</span> Validation</a>
       <a href="#limitation"><span class="nav-num">07</span> Improve</a>
-      <!-- Not a section of this page, so the scroll-spy (which collects only
-           in-page hrefs) leaves it alone. -->
-      <a class="nav-deck" href="slides.html"><span class="nav-num">&rarr;</span> Pitch deck</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
       <span class="visually-hidden">Colour scheme:</span>
@@ -621,8 +618,8 @@
         <p>
           Static: no backend, no build step, no run-time API calls, no
           credentials, no computation. Every number is read from the committed
-          snapshot in <code>web/data/</code>, refreshed with
-          <code>web/scripts/refresh-data.sh</code>; nothing is edited by hand.
+          snapshot in <code>data/</code>, refreshed from a finished campaign with
+          <code>scripts/refresh-data.sh</code>; nothing is edited by hand.
         </p>
       </div>
       <div>

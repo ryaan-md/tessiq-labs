@@ -1,0 +1,819 @@
+{
+  "population": {
+    "n_designs": 219,
+    "score_column": "ipsae_min",
+    "by_path": {
+      "boltzgen": 100,
+      "mosaic": 119
+    },
+    "by_stratum": {
+      "boltzgen/nanobody": {
+        "n": 50,
+        "median_score": 0.1795,
+        "length_min": 26,
+        "length_max": 39
+      },
+      "boltzgen/peptide": {
+        "n": 50,
+        "median_score": 0.3003,
+        "length_min": 15,
+        "length_max": 28
+      },
+      "mosaic/miniprotein": {
+        "n": 40,
+        "median_score": 0.5466,
+        "length_min": 60,
+        "length_max": 60
+      },
+      "mosaic/nanobody": {
+        "n": 40,
+        "median_score": 0.5485,
+        "length_min": 116,
+        "length_max": 116
+      },
+      "mosaic/peptide": {
+        "n": 39,
+        "median_score": 0.3847,
+        "length_min": 23,
+        "length_max": 23
+      }
+    }
+  },
+  "thresholds": {
+    "sequence_identity": 0.6,
+    "structural_tm_score": 0.5
+  },
+  "resampling": {
+    "n_permutations": 20000,
+    "n_bootstrap": 2000,
+    "seed": 0
+  },
+  "measures": {
+    "sequence_identity": {
+      "distribution": {
+        "min": 0.1818,
+        "p25": 0.4686,
+        "median": 0.5909,
+        "p75": 0.65,
+        "max": 0.7647
+      },
+      "correlation": {
+        "n": 219,
+        "n_without_counterpart": 0,
+        "pooled": {
+          "spearman": 0.2496,
+          "ci95": [
+            0.1263,
+            0.367
+          ],
+          "p_permutation": 0.56337,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "stratified": {
+          "spearman": -0.0045,
+          "ci95": [
+            -0.1344,
+            0.1345
+          ],
+          "p_permutation": 0.9454,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "spearman": -0.1763,
+            "ci95": [
+              -0.4341,
+              0.1095
+            ]
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "spearman": 0.3452,
+            "ci95": [
+              0.0738,
+              0.588
+            ]
+          },
+          "mosaic/miniprotein": {
+            "n": 40,
+            "spearman": 0.0797,
+            "ci95": [
+              -0.2459,
+              0.3924
+            ]
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "spearman": -0.0803,
+            "ci95": [
+              -0.3951,
+              0.2556
+            ]
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "spearman": -0.2389,
+            "ci95": [
+              -0.5357,
+              0.089
+            ]
+          }
+        }
+      },
+      "threshold": {
+        "threshold": 0.6,
+        "n_convergent": 106,
+        "n_non_convergent": 113,
+        "median_score_convergent": 0.4345,
+        "median_score_non_convergent": 0.302,
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "n_convergent": 0,
+            "auc": null
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "n_convergent": 34,
+            "auc": 0.7647
+          },
+          "mosaic/miniprotein": {
+            "n": 40,
+            "n_convergent": 24,
+            "auc": 0.4896
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "n_convergent": 31,
+            "auc": 0.3728
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "n_convergent": 17,
+            "auc": 0.4439
+          }
+        },
+        "pooled": {
+          "auc": 0.6304,
+          "ci95": [
+            0.5562,
+            0.702
+          ],
+          "cliffs_delta": 0.2608
+        },
+        "stratified": {
+          "auc": 0.5344,
+          "ci95": [
+            0.4445,
+            0.6236
+          ],
+          "cliffs_delta": 0.0687,
+          "n_strata_used": 4,
+          "n_designs_used": 169,
+          "p_permutation": 0.22159,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        }
+      },
+      "control_within_path": {
+        "n": 219,
+        "n_without_counterpart": 0,
+        "pooled": {
+          "spearman": -0.1891,
+          "ci95": [
+            -0.319,
+            -0.0643
+          ],
+          "p_permutation": 0.17014,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "stratified": {
+          "spearman": -0.0178,
+          "ci95": [
+            -0.1581,
+            0.1082
+          ],
+          "p_permutation": 0.80181,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "spearman": -0.2205,
+            "ci95": [
+              -0.4541,
+              0.04
+            ]
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "spearman": -0.1059,
+            "ci95": [
+              -0.3824,
+              0.1764
+            ]
+          },
+          "mosaic/miniprotein": {
+            "n": 40,
+            "spearman": 0.0779,
+            "ci95": [
+              -0.2677,
+              0.443
+            ]
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "spearman": 0.0706,
+            "ci95": [
+              -0.2285,
+              0.3812
+            ]
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "spearman": 0.1296,
+            "ci95": [
+              -0.2125,
+              0.4404
+            ]
+          }
+        }
+      },
+      "sensitivity_same_format_only": {
+        "n": 179,
+        "n_without_counterpart": 40,
+        "pooled": {
+          "spearman": 0.0478,
+          "ci95": [
+            -0.0793,
+            0.1794
+          ],
+          "p_permutation": 0.64472,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "stratified": {
+          "spearman": -0.0653,
+          "ci95": [
+            -0.2074,
+            0.0882
+          ],
+          "p_permutation": 0.38798,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "spearman": -0.0619,
+            "ci95": [
+              -0.3501,
+              0.2405
+            ]
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "spearman": 0.1815,
+            "ci95": [
+              -0.1235,
+              0.4715
+            ]
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "spearman": -0.2023,
+            "ci95": [
+              -0.4959,
+              0.0939
+            ]
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "spearman": -0.2389,
+            "ci95": [
+              -0.5357,
+              0.089
+            ]
+          }
+        }
+      },
+      "sensitivity_other_scores": {
+        "iptm": {
+          "n": 219,
+          "n_without_counterpart": 0,
+          "pooled": {
+            "spearman": 0.2134,
+            "ci95": [
+              0.0939,
+              0.3329
+            ],
+            "p_permutation": 0.37378,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "stratified": {
+            "spearman": -0.0162,
+            "ci95": [
+              -0.1503,
+              0.1236
+            ],
+            "p_permutation": 0.81226,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "per_stratum": {
+            "boltzgen/nanobody": {
+              "n": 50,
+              "spearman": -0.228,
+              "ci95": [
+                -0.4887,
+                0.0636
+              ]
+            },
+            "boltzgen/peptide": {
+              "n": 50,
+              "spearman": 0.3538,
+              "ci95": [
+                0.0961,
+                0.5841
+              ]
+            },
+            "mosaic/miniprotein": {
+              "n": 40,
+              "spearman": 0.0784,
+              "ci95": [
+                -0.2385,
+                0.3916
+              ]
+            },
+            "mosaic/nanobody": {
+              "n": 40,
+              "spearman": -0.0901,
+              "ci95": [
+                -0.4051,
+                0.2403
+              ]
+            },
+            "mosaic/peptide": {
+              "n": 39,
+              "spearman": -0.2561,
+              "ci95": [
+                -0.5536,
+                0.07
+              ]
+            }
+          }
+        },
+        "pdockq": {
+          "n": 219,
+          "n_without_counterpart": 0,
+          "pooled": {
+            "spearman": 0.4249,
+            "ci95": [
+              0.3356,
+              0.5134
+            ],
+            "p_permutation": 0.9687,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "stratified": {
+            "spearman": -0.1021,
+            "ci95": [
+              -0.2276,
+              0.0362
+            ],
+            "p_permutation": 0.13659,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "per_stratum": {
+            "boltzgen/nanobody": {
+              "n": 50,
+              "spearman": -0.0801,
+              "ci95": [
+                -0.3507,
+                0.1909
+              ]
+            },
+            "boltzgen/peptide": {
+              "n": 50,
+              "spearman": -0.1576,
+              "ci95": [
+                -0.413,
+                0.1348
+              ]
+            },
+            "mosaic/miniprotein": {
+              "n": 40,
+              "spearman": 0.0314,
+              "ci95": [
+                -0.2891,
+                0.3446
+              ]
+            },
+            "mosaic/nanobody": {
+              "n": 40,
+              "spearman": -0.0199,
+              "ci95": [
+                -0.3402,
+                0.3093
+              ]
+            },
+            "mosaic/peptide": {
+              "n": 39,
+              "spearman": -0.2602,
+              "ci95": [
+                -0.5454,
+                0.0658
+              ]
+            }
+          }
+        }
+      }
+    },
+    "structural_tm_score": {
+      "distribution": {
+        "min": 0.2729,
+        "p25": 0.7964,
+        "median": 0.9182,
+        "p75": 0.94,
+        "max": 0.9745
+      },
+      "correlation": {
+        "n": 219,
+        "n_without_counterpart": 0,
+        "pooled": {
+          "spearman": 0.3976,
+          "ci95": [
+            0.288,
+            0.5069
+          ],
+          "p_permutation": 0.10409,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "stratified": {
+          "spearman": 0.0139,
+          "ci95": [
+            -0.1203,
+            0.138
+          ],
+          "p_permutation": 0.83891,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "spearman": -0.2352,
+            "ci95": [
+              -0.4924,
+              0.0534
+            ]
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "spearman": 0.187,
+            "ci95": [
+              -0.0951,
+              0.4649
+            ]
+          },
+          "mosaic/miniprotein": {
+            "n": 40,
+            "spearman": -0.0146,
+            "ci95": [
+              -0.3329,
+              0.3062
+            ]
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "spearman": 0.4462,
+            "ci95": [
+              0.1771,
+              0.6693
+            ]
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "spearman": -0.3213,
+            "ci95": [
+              -0.586,
+              -0.0051
+            ]
+          }
+        }
+      },
+      "threshold": {
+        "threshold": 0.5,
+        "n_convergent": 178,
+        "n_non_convergent": 41,
+        "median_score_convergent": 0.3839,
+        "median_score_non_convergent": 0.1801,
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "n_convergent": 9,
+            "auc": 0.439
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "n_convergent": 50,
+            "auc": null
+          },
+          "mosaic/miniprotein": {
+            "n": 40,
+            "n_convergent": 40,
+            "auc": null
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "n_convergent": 40,
+            "auc": null
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "n_convergent": 39,
+            "auc": null
+          }
+        },
+        "pooled": {
+          "auc": 0.7165,
+          "ci95": [
+            0.6252,
+            0.7986
+          ],
+          "cliffs_delta": 0.433
+        },
+        "stratified": {
+          "auc": 0.439,
+          "ci95": [
+            0.2791,
+            0.607
+          ],
+          "cliffs_delta": -0.122,
+          "n_strata_used": 1,
+          "n_designs_used": 50,
+          "p_permutation": 0.71546,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        }
+      },
+      "control_within_path": {
+        "n": 219,
+        "n_without_counterpart": 0,
+        "pooled": {
+          "spearman": 0.2587,
+          "ci95": [
+            0.1292,
+            0.3885
+          ],
+          "p_permutation": 0.88486,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "stratified": {
+          "spearman": -0.0934,
+          "ci95": [
+            -0.2305,
+            0.0487
+          ],
+          "p_permutation": 0.17054,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "spearman": -0.1914,
+            "ci95": [
+              -0.4271,
+              0.0826
+            ]
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "spearman": 0.0611,
+            "ci95": [
+              -0.2111,
+              0.3326
+            ]
+          },
+          "mosaic/miniprotein": {
+            "n": 40,
+            "spearman": -0.2844,
+            "ci95": [
+              -0.5625,
+              0.038
+            ]
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "spearman": -0.0615,
+            "ci95": [
+              -0.4128,
+              0.2994
+            ]
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "spearman": -0.0083,
+            "ci95": [
+              -0.3463,
+              0.3274
+            ]
+          }
+        }
+      },
+      "sensitivity_same_format_only": {
+        "n": 179,
+        "n_without_counterpart": 40,
+        "pooled": {
+          "spearman": 0.1607,
+          "ci95": [
+            0.0297,
+            0.292
+          ],
+          "p_permutation": 0.32498,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "stratified": {
+          "spearman": -0.0447,
+          "ci95": [
+            -0.189,
+            0.0953
+          ],
+          "p_permutation": 0.55667,
+          "permutation_null": "scores shuffled within (generation path, format) cells"
+        },
+        "per_stratum": {
+          "boltzgen/nanobody": {
+            "n": 50,
+            "spearman": -0.2589,
+            "ci95": [
+              -0.5036,
+              0.0306
+            ]
+          },
+          "boltzgen/peptide": {
+            "n": 50,
+            "spearman": 0.2303,
+            "ci95": [
+              -0.0453,
+              0.4851
+            ]
+          },
+          "mosaic/nanobody": {
+            "n": 40,
+            "spearman": 0.1381,
+            "ci95": [
+              -0.1991,
+              0.4512
+            ]
+          },
+          "mosaic/peptide": {
+            "n": 39,
+            "spearman": -0.3213,
+            "ci95": [
+              -0.586,
+              -0.0051
+            ]
+          }
+        }
+      },
+      "sensitivity_other_scores": {
+        "iptm": {
+          "n": 219,
+          "n_without_counterpart": 0,
+          "pooled": {
+            "spearman": 0.2207,
+            "ci95": [
+              0.1039,
+              0.3412
+            ],
+            "p_permutation": 0.10289,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "stratified": {
+            "spearman": -0.0024,
+            "ci95": [
+              -0.1345,
+              0.1254
+            ],
+            "p_permutation": 0.972,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "per_stratum": {
+            "boltzgen/nanobody": {
+              "n": 50,
+              "spearman": -0.3008,
+              "ci95": [
+                -0.541,
+                -0.0167
+              ]
+            },
+            "boltzgen/peptide": {
+              "n": 50,
+              "spearman": 0.1611,
+              "ci95": [
+                -0.1275,
+                0.4408
+              ]
+            },
+            "mosaic/miniprotein": {
+              "n": 40,
+              "spearman": -0.0277,
+              "ci95": [
+                -0.341,
+                0.2939
+              ]
+            },
+            "mosaic/nanobody": {
+              "n": 40,
+              "spearman": 0.459,
+              "ci95": [
+                0.1794,
+                0.6799
+              ]
+            },
+            "mosaic/peptide": {
+              "n": 39,
+              "spearman": -0.2931,
+              "ci95": [
+                -0.5567,
+                0.0246
+              ]
+            }
+          }
+        },
+        "pdockq": {
+          "n": 219,
+          "n_without_counterpart": 0,
+          "pooled": {
+            "spearman": 0.5841,
+            "ci95": [
+              0.5028,
+              0.657
+            ],
+            "p_permutation": 0.76946,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "stratified": {
+            "spearman": -0.04,
+            "ci95": [
+              -0.1723,
+              0.0866
+            ],
+            "p_permutation": 0.56222,
+            "permutation_null": "scores shuffled within (generation path, format) cells"
+          },
+          "per_stratum": {
+            "boltzgen/nanobody": {
+              "n": 50,
+              "spearman": -0.054,
+              "ci95": [
+                -0.3455,
+                0.2442
+              ]
+            },
+            "boltzgen/peptide": {
+              "n": 50,
+              "spearman": 0.0156,
+              "ci95": [
+                -0.2803,
+                0.3001
+              ]
+            },
+            "mosaic/miniprotein": {
+              "n": 40,
+              "spearman": 0.0009,
+              "ci95": [
+                -0.2923,
+                0.3026
+              ]
+            },
+            "mosaic/nanobody": {
+              "n": 40,
+              "spearman": 0.0539,
+              "ci95": [
+                -0.2147,
+                0.3212
+              ]
+            },
+            "mosaic/peptide": {
+              "n": 39,
+              "spearman": -0.2431,
+              "ci95": [
+                -0.5099,
+                0.0373
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "measure_agreement": {
+    "spearman_between_measures": 0.5911,
+    "stratified_spearman_between_measures": 0.2272,
+    "n_convergent_by_sequence_only": 0,
+    "n_convergent_by_structure_only": 72,
+    "n_convergent_by_both": 106,
+    "n_convergent_by_neither": 41
+  },
+  "inputs": {
+    "records": "cross_generator/data/pilot_records.jsonl",
+    "structural": "the pilot campaign (structures not committed)"
+  }
+}
