@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "config": "gc_5ljy",
+  "chain": "A",
+  "n_residues": 374,
+  "author_range": [
+    15,
+    414
+  ],
+  "sequence": "GVGSVPMHTDLELDFSLTSSSKYTYRRKLTNPLEEAQSIDLHIEIEEQTIGVDVHALGHWFDGRLNLKTSFHACTKYEYPWHTAKCHYERCTACGLYLDQLKPVGSAYKIITIRYSRRVCVQFGEENLCKIIDMNDCFVSRHVKVCIIGTVSKFSQGDTLLFFGPLGGLIFKHWCTSTCQFGDPGDIMSPRDKGFLCPEFPGSFRKKCNFATTPICEYDGNMVSGYKKVMATIDSFQSFNTSTMHFTDERIEWKDPDGMLRDHINILVTKDIDFDNLGENPCKIGLQTSSIEGAWGSGVGFTLTCLVSLTECPTFLTSIKACDKAICYGAESVTLTRGQNTVKVSGKGGHSGSTFRCCHGEDCSQIGLHAAAPH",
+  "hotspots": [
+    {
+      "given": 67,
+      "author": 67,
+      "aa": "D",
+      "label": "D67",
+      "boltzgen_index": 53,
+      "mosaic_index": 52,
+      "rsa": 0.274,
+      "buried": false
+    },
+    {
+      "given": 69,
+      "author": 69,
+      "aa": "H",
+      "label": "H69",
+      "boltzgen_index": 55,
+      "mosaic_index": 54,
+      "rsa": 0.443,
+      "buried": false
+    },
+    {
+      "given": 70,
+      "author": 70,
+      "aa": "A",
+      "label": "A70",
+      "boltzgen_index": 56,
+      "mosaic_index": 55,
+      "rsa": 0.341,
+      "buried": false
+    },
+    {
+      "given": 147,
+      "author": 147,
+      "aa": "K",
+      "label": "K147",
+      "boltzgen_index": 109,
+      "mosaic_index": 108,
+      "rsa": 0.285,
+      "buried": false
+    },
+    {
+      "given": 149,
+      "author": 149,
+      "aa": "I",
+      "label": "I149",
+      "boltzgen_index": 111,
+      "mosaic_index": 110,
+      "rsa": 0.437,
+      "buried": false
+    },
+    {
+      "given": 195,
+      "author": 195,
+      "aa": "G",
+      "label": "G195",
+      "boltzgen_index": 157,
+      "mosaic_index": 156,
+      "rsa": 0.258,
+      "buried": false
+    },
+    {
+      "given": 289,
+      "author": 289,
+      "aa": "E",
+      "label": "E289",
+      "boltzgen_index": 249,
+      "mosaic_index": 248,
+      "rsa": 0.45,
+      "buried": false
+    }
+  ],
+  "boltzgen_binding": "53,55..56,109,111,157,249",
+  "mosaic_epitope_idx": [
+    52,
+    54,
+    55,
+    108,
+    110,
+    156,
+    248
+  ],
+  "max_pairwise_ca_A": 14.85,
+  "structure_used": "/Users/ryaansultan/code/tessiq/input/5ljy_A.pdb",
+  "crop": null,
+  "sasa_available": true,
+  "errors": [],
+  "warnings": [
+    "author numbering is not contiguous (3 gap(s), e.g. 86->90). Sequential indices are computed from observed residues, so they do NOT equal author-minus-offset."
+  ]
+}

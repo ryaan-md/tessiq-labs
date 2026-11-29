@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-11-29T11:21:25Z",
+  "campaign_dir": "out/gc_5ljy",
+  "sources": {
+    "campaign.csv": "gc_5ljy_top20.csv",
+    "funnel.json": "funnel.json",
+    "validation.json": "validation.json",
+    "target.pdb": "input/5ljy_A.pdb"
+  },
+  "rows": 20,
+  "columns": 40
+}
