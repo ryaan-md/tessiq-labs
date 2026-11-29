@@ -1603,6 +1603,62 @@ section:not(.scrolly) {
   text-wrap: pretty;
 }
 
+/* ---------------- validation: the headline result ----------------
+   These are the only externally checked numbers on the page, so the section
+   is set apart from its neighbours -- a washed band under an accent rule --
+   and the figures are set at display size in the reserved accent. */
+
+#validation {
+  background: var(--wash);
+  border-top: 1px solid var(--accent);
+}
+.vstat-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  margin-bottom: var(--s4);
+}
+.vstat-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  margin-bottom: var(--s7);
+}
+@media (min-width: 720px) {
+  .vstat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.vstat {
+  background: var(--surface-1);
+  padding: var(--s6) var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.vstat-value {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 1.9rem + 5vw, 5rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.vstat-label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  margin-top: var(--s3);
+}
+.vstat-note {
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
 /* ---------------- legends ---------------- */
 
 .chart-legend, .format-legend {
@@ -2291,27 +2347,57 @@ table.results td.sequence {
 @media (min-width: 860px) {
   .limit-panel { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s8); }
 }
-/* A limitation panel with no figure column spans the full width. */
-.limit-panel.limit-panel-wide { grid-template-columns: 1fr; }
-@media (min-width: 860px) {
-  .limit-panel.limit-panel-wide { grid-template-columns: 1fr; }
+/* Four improvement items of equal weight, so they are set as a 2x2 of boxes
+   sharing hairline gaps -- the same hairline-gap construction as the stat
+   band. Inside a box the finding and the action each get their own slot, and
+   the action is pushed to the bottom so it lines up across a row. */
+.improve-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
 }
-/* Four parallel improvement items. Each heading sits in the same column as
-   its own paragraph, so the two share a left and a right edge -- instead of a
-   2rem heading running the full 1240px above a 60ch paragraph, and headings
-   two to four butting straight into the paragraph above them. */
-.improve-grid { display: grid; gap: var(--s6) var(--s8); }
 @media (min-width: 860px) {
-  .improve-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s7) var(--s8);
-  }
+  .improve-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.improve-item {
+  background: var(--surface-1);
+  padding: var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.improve-num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 .improve-item h3 {
-  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem);
-  margin-bottom: var(--s3);
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
+  line-height: 1.2;
+  margin: 0;
 }
-.improve-item p { max-width: 52ch; }
+.improve-item p {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: none;
+}
+.improve-next {
+  margin-top: auto;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--hairline);
+}
+.improve-next-label {
+  display: block;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-bottom: var(--s2);
+}
 
 /* ---------------- footer ---------------- */
 

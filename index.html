@@ -466,18 +466,31 @@
         </p>
       </header>
 
-      <div class="stat-grid">
-        <div class="stat-tile">
-          <span class="stat-value">0.756</span>
-          <span class="stat-label">AUROC for separating real binders from non-binders &middot; 95% CI 0.689&ndash;0.819</span>
+      <p class="vstat-eyebrow">
+        Held-out test half &middot; 190 designs, no threshold fitted on them
+      </p>
+      <div class="vstat-grid">
+        <div class="vstat">
+          <p class="vstat-value">0.756</p>
+          <p class="vstat-label">AUROC</p>
+          <p class="vstat-note">
+            Separating real binders from non-binders &middot; 95%&nbsp;CI
+            0.689&ndash;0.819. The published raw figure is 0.512 &mdash; chance.
+          </p>
         </div>
-        <div class="stat-tile">
-          <span class="stat-value">2.81&times;</span>
-          <span class="stat-label">more real binders in our top 20 than chance &middot; 8 found vs 2.84 expected</span>
+        <div class="vstat">
+          <p class="vstat-value">2.81&times;</p>
+          <p class="vstat-label">Enrichment over chance</p>
+          <p class="vstat-note">
+            8 real binders in the top 20, against the 2.84 a blind draw gives.
+          </p>
         </div>
-        <div class="stat-tile">
-          <span class="stat-value">0.002</span>
-          <span class="stat-label">p-value &middot; probability that enrichment is luck (exact hypergeometric test)</span>
+        <div class="vstat">
+          <p class="vstat-value">0.002</p>
+          <p class="vstat-label">p-value</p>
+          <p class="vstat-note">
+            Probability the enrichment is luck &middot; exact hypergeometric test.
+          </p>
         </div>
       </div>
 
@@ -524,44 +537,58 @@
         </p>
       </header>
 
-      <div class="limit-panel limit-panel-wide">
-        <div class="limit-body improve-grid">
-          <div class="improve-item">
-            <h3>Tested on one dataset, one target</h3>
-            <p>
-              The validation is a single published EGFR round. It shows the method
-              works there, not everywhere. <strong>Next:</strong> validate on more
-              targets and more lab datasets, so the claim generalises beyond one
-              protein.
-            </p>
-          </div>
-          <div class="improve-item">
-            <h3>The ranking can't order the survivors</h3>
-            <p>
-              Inside the designs that clear the cascade, the score is chance
-              (AUROC 0.482) &mdash; the filters carry the quality, and the gate has
-              already spent the score's signal. <strong>Next:</strong> a genuinely
-              independent second predictor, and a selection signal that adds
-              information beyond the gate.
-            </p>
-          </div>
-          <div class="improve-item">
-            <h3>Two searches, one proposer</h3>
-            <p>
-              Both generators build on the same diffusion backbone, so their
-              agreement is consistency, not independent proof. <strong>Next:</strong>
-              a structurally distinct generator to corroborate the candidates.
-            </p>
-          </div>
-          <div class="improve-item">
-            <h3>Predictions still need a real assay</h3>
-            <p>
-              A ranked shortlist is an order in which to test designs, not a forecast
-              of which will bind. <strong>Next:</strong> express and assay the
-              shortlist &mdash; a test tube, not a patient &mdash; and feed the
-              outcomes back into the filters.
-            </p>
-          </div>
+      <div class="improve-grid">
+        <div class="improve-item">
+          <p class="improve-num" aria-hidden="true">01</p>
+          <h3>Tested on one dataset, one target</h3>
+          <p>
+            The validation is a single published EGFR round. It shows the
+            method works there, not everywhere.
+          </p>
+          <p class="improve-next">
+            <span class="improve-next-label">Next</span>
+            Validate on more targets and more lab datasets, so the claim
+            generalises beyond one protein.
+          </p>
+        </div>
+        <div class="improve-item">
+          <p class="improve-num" aria-hidden="true">02</p>
+          <h3>The ranking can't order the survivors</h3>
+          <p>
+            Inside the designs that clear the cascade, the score is chance
+            (AUROC 0.482) &mdash; the filters carry the quality, and the gate
+            has already spent the score's signal.
+          </p>
+          <p class="improve-next">
+            <span class="improve-next-label">Next</span>
+            A genuinely independent second predictor, and a selection signal
+            that adds information beyond the gate.
+          </p>
+        </div>
+        <div class="improve-item">
+          <p class="improve-num" aria-hidden="true">03</p>
+          <h3>Two searches, one proposer</h3>
+          <p>
+            Both generators build on the same diffusion backbone, so their
+            agreement is consistency, not independent proof.
+          </p>
+          <p class="improve-next">
+            <span class="improve-next-label">Next</span>
+            A structurally distinct generator to corroborate the candidates.
+          </p>
+        </div>
+        <div class="improve-item">
+          <p class="improve-num" aria-hidden="true">04</p>
+          <h3>Predictions still need a real assay</h3>
+          <p>
+            A ranked shortlist is an order in which to test designs, not a
+            forecast of which will bind.
+          </p>
+          <p class="improve-next">
+            <span class="improve-next-label">Next</span>
+            Express and assay the shortlist &mdash; a test tube, not a patient
+            &mdash; and feed the outcomes back into the filters.
+          </p>
         </div>
       </div>
     </div>
